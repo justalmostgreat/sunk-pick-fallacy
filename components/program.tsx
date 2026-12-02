@@ -29,6 +29,7 @@ const OVAL_COPY: Record<string, string> = {
   "/assets/week-9.webp": "/assets/week-9-cover.webp", // caption stacked three lines high, above the oval’s narrow foot
   "/assets/week-10.webp": "/assets/week-10-cover.webp", // square photo: caption restacked three lines high on a faded foot
   "/assets/week-11.webp": "/assets/week-11-cover.webp", // cropped in on the face (the full painting shrinks it to ~20px), title restacked on a faded foot
+  "/assets/week-12.webp": "/assets/week-12-cover.webp", // bottom panel only, name/score labels enlarged (Kartik's moved off the oval's edge), caption restacked on a faded foot
 };
 
 export function Cover({ items, meme, children }: { items: ReactNode[]; meme?: Meme | null; children: ReactNode }) {
