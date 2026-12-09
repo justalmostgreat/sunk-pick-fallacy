@@ -1,0 +1,1415 @@
+{
+  "week": 13,
+  "season": "2026",
+  "capturedAt": "2026-12-09T00:30:19.206Z",
+  "teams": {
+    "1": {
+      "name": "Love at first Dart",
+      "handle": "justalmostgreat"
+    },
+    "2": {
+      "name": "Projection Champ",
+      "handle": "ATaylor999"
+    },
+    "3": {
+      "name": "AdiYoga",
+      "handle": "AdiYoga"
+    },
+    "4": {
+      "name": "littyjitty",
+      "handle": "littyjitty"
+    },
+    "5": {
+      "name": "Pipsqueak",
+      "handle": "primalJay"
+    },
+    "6": {
+      "name": "shotgunb365",
+      "handle": "shotgunb365"
+    },
+    "7": {
+      "name": "The Schedule",
+      "handle": "elmateoruix"
+    },
+    "8": {
+      "name": "pranavmenon08",
+      "handle": "pranavmenon08"
+    },
+    "9": {
+      "name": "squirmyearth163",
+      "handle": "squirmyearth163"
+    },
+    "10": {
+      "name": "CodyJuanKenobi",
+      "handle": "CodyJuanKenobi"
+    }
+  },
+  "finals": [
+    {
+      "matchup": 1,
+      "winner": 5,
+      "loser": 3,
+      "winnerPoints": 157.16,
+      "loserPoints": 111.48
+    },
+    {
+      "matchup": 2,
+      "winner": 10,
+      "loser": 9,
+      "winnerPoints": 124.98,
+      "loserPoints": 90.98
+    },
+    {
+      "matchup": 3,
+      "winner": 4,
+      "loser": 2,
+      "winnerPoints": 113.08,
+      "loserPoints": 89.38
+    },
+    {
+      "matchup": 4,
+      "winner": 1,
+      "loser": 8,
+      "winnerPoints": 172.8,
+      "loserPoints": 133.14
+    },
+    {
+      "matchup": 5,
+      "winner": 6,
+      "loser": 7,
+      "winnerPoints": 132.34,
+      "loserPoints": 114.38
+    }
+  ],
+  "standings": [
+    {
+      "rosterId": 5,
+      "wins": 9,
+      "losses": 4,
+      "ties": 0,
+      "pf": 1793.86,
+      "pa": 1665.2
+    },
+    {
+      "rosterId": 10,
+      "wins": 8,
+      "losses": 5,
+      "ties": 0,
+      "pf": 1788.54,
+      "pa": 1668.12
+    },
+    {
+      "rosterId": 4,
+      "wins": 8,
+      "losses": 5,
+      "ties": 0,
+      "pf": 1730.38,
+      "pa": 1687.6
+    },
+    {
+      "rosterId": 1,
+      "wins": 7,
+      "losses": 6,
+      "ties": 0,
+      "pf": 1929.34,
+      "pa": 1834.84
+    },
+    {
+      "rosterId": 7,
+      "wins": 7,
+      "losses": 6,
+      "ties": 0,
+      "pf": 1748.86,
+      "pa": 1660.72
+    },
+    {
+      "rosterId": 2,
+      "wins": 7,
+      "losses": 6,
+      "ties": 0,
+      "pf": 1723.42,
+      "pa": 1644.98
+    },
+    {
+      "rosterId": 6,
+      "wins": 5,
+      "losses": 8,
+      "ties": 0,
+      "pf": 1854.78,
+      "pa": 1963.02
+    },
+    {
+      "rosterId": 8,
+      "wins": 5,
+      "losses": 8,
+      "ties": 0,
+      "pf": 1764.52,
+      "pa": 1862.68
+    },
+    {
+      "rosterId": 3,
+      "wins": 5,
+      "losses": 8,
+      "ties": 0,
+      "pf": 1615.36,
+      "pa": 1782.1
+    },
+    {
+      "rosterId": 9,
+      "wins": 4,
+      "losses": 9,
+      "ties": 0,
+      "pf": 1579.62,
+      "pa": 1759.42
+    }
+  ],
+  "dynasty": [
+    {
+      "rosterId": 5,
+      "total": 73035,
+      "players": 57830,
+      "picks": 15205,
+      "age": 27.102052567871343,
+      "top": [
+        {
+          "name": "Ja'Marr Chase",
+          "value": 9028
+        },
+        {
+          "name": "CeeDee Lamb",
+          "value": 6818
+        },
+        {
+          "name": "Jared Goff",
+          "value": 3859
+        }
+      ],
+      "hurt": [
+        {
+          "name": "Jake Ferguson",
+          "status": "Out",
+          "rank": 185
+        },
+        {
+          "name": "Seth McGowan",
+          "status": "Out",
+          "rank": 187
+        },
+        {
+          "name": "Jaylin Noel",
+          "status": "IR",
+          "rank": 204
+        }
+      ],
+      "record": "9–4",
+      "projectedWins": 9.584841106836919,
+      "score": 90.36465529628934
+    },
+    {
+      "rosterId": 10,
+      "total": 80106,
+      "players": 62478,
+      "picks": 17628,
+      "age": 27.165743141585835,
+      "top": [
+        {
+          "name": "Bijan Robinson",
+          "value": 9656
+        },
+        {
+          "name": "Brock Purdy",
+          "value": 6701
+        },
+        {
+          "name": "Matthew Golden",
+          "value": 4674
+        }
+      ],
+      "hurt": [
+        {
+          "name": "De'Von Achane",
+          "status": "IR",
+          "rank": 46
+        },
+        {
+          "name": "Jalen Hurts",
+          "status": "IR",
+          "rank": 64
+        },
+        {
+          "name": "Kenny Gainwell",
+          "status": "IR",
+          "rank": 176
+        }
+      ],
+      "record": "8–5",
+      "projectedWins": 8.59335716362291,
+      "score": 89.10047781661024
+    },
+    {
+      "rosterId": 1,
+      "total": 90469,
+      "players": 69856,
+      "picks": 20613,
+      "age": 25.44243255391821,
+      "top": [
+        {
+          "name": "Jahmyr Gibbs",
+          "value": 10856
+        },
+        {
+          "name": "Patrick Mahomes",
+          "value": 5575
+        },
+        {
+          "name": "Jeremiyah Love",
+          "value": 5017
+        }
+      ],
+      "hurt": [
+        {
+          "name": "Jeremiyah Love",
+          "status": "IR",
+          "rank": 23
+        },
+        {
+          "name": "Jaxson Dart",
+          "status": "IR",
+          "rank": 50
+        },
+        {
+          "name": "Michael Wilson",
+          "status": "IR",
+          "rank": 101
+        }
+      ],
+      "record": "7–6",
+      "projectedWins": 7.492442876313889,
+      "score": 89.08485697780367
+    },
+    {
+      "rosterId": 4,
+      "total": 72448,
+      "players": 54820,
+      "picks": 17628,
+      "age": 27.19706858810653,
+      "top": [
+        {
+          "name": "Trey McBride",
+          "value": 6355
+        },
+        {
+          "name": "Lamar Jackson",
+          "value": 4893
+        },
+        {
+          "name": "Dak Prescott",
+          "value": 4337
+        }
+      ],
+      "hurt": [
+        {
+          "name": "Lamar Jackson",
+          "status": "IR",
+          "rank": 25
+        },
+        {
+          "name": "Tee Higgins",
+          "status": "Out",
+          "rank": 48
+        },
+        {
+          "name": "Bhayshul Tuten",
+          "status": "Out",
+          "rank": 56
+        }
+      ],
+      "record": "8–5",
+      "projectedWins": 8.32041082543338,
+      "score": 83.44424498752271
+    },
+    {
+      "rosterId": 2,
+      "total": 80490,
+      "players": 63979,
+      "picks": 16511,
+      "age": 25.76216258459807,
+      "top": [
+        {
+          "name": "Drake Maye",
+          "value": 6169
+        },
+        {
+          "name": "C.J. Stroud",
+          "value": 4851
+        },
+        {
+          "name": "Jordan Love",
+          "value": 4833
+        }
+      ],
+      "hurt": [
+        {
+          "name": "Drake Maye",
+          "status": "Out",
+          "rank": 14
+        },
+        {
+          "name": "Parker Washington",
+          "status": "Out",
+          "rank": 41
+        },
+        {
+          "name": "Omar Cooper Jr.",
+          "status": "Out",
+          "rank": 91
+        }
+      ],
+      "record": "7–6",
+      "projectedWins": 7.429422579773649,
+      "score": 83.2409583182835
+    },
+    {
+      "rosterId": 7,
+      "total": 75698,
+      "players": 59316,
+      "picks": 16382,
+      "age": 26.44384145930273,
+      "top": [
+        {
+          "name": "Brock Bowers",
+          "value": 7349
+        },
+        {
+          "name": "Amon-Ra St. Brown",
+          "value": 6923
+        },
+        {
+          "name": "Kenneth Walker III",
+          "value": 5918
+        }
+      ],
+      "hurt": [
+        {
+          "name": "Brock Bowers",
+          "status": "Out",
+          "rank": 8
+        },
+        {
+          "name": "TreVeyon Henderson",
+          "status": "IR",
+          "rank": 114
+        },
+        {
+          "name": "Michael Penix Jr.",
+          "status": "Out",
+          "rank": 123
+        }
+      ],
+      "record": "7–6",
+      "projectedWins": 7.670353440208353,
+      "score": 81.84937014723526
+    },
+    {
+      "rosterId": 3,
+      "total": 81942,
+      "players": 63149,
+      "picks": 18793,
+      "age": 25.16572075567309,
+      "top": [
+        {
+          "name": "Jaxon Smith-Njigba",
+          "value": 10014
+        },
+        {
+          "name": "Justin Jefferson",
+          "value": 5985
+        },
+        {
+          "name": "Trevor Lawrence",
+          "value": 5515
+        }
+      ],
+      "hurt": [
+        {
+          "name": "Jadarian Price",
+          "status": "Out",
+          "rank": 87
+        },
+        {
+          "name": "Ty Simpson",
+          "status": "Out",
+          "rank": 107
+        },
+        {
+          "name": "De'Zhaun Stribling",
+          "status": "IR",
+          "rank": 126
+        }
+      ],
+      "record": "5–8",
+      "projectedWins": 5.43157172662762,
+      "score": 73.62151319108459
+    },
+    {
+      "rosterId": 6,
+      "total": 70087,
+      "players": 51823,
+      "picks": 18264,
+      "age": 27.50260116164638,
+      "top": [
+        {
+          "name": "Joe Burrow",
+          "value": 7780
+        },
+        {
+          "name": "Drake London",
+          "value": 4947
+        },
+        {
+          "name": "Fernando Mendoza",
+          "value": 4635
+        }
+      ],
+      "hurt": [
+        {
+          "name": "Davante Adams",
+          "status": "IR",
+          "rank": 113
+        },
+        {
+          "name": "Jayden Reed",
+          "status": "IR",
+          "rank": 168
+        },
+        {
+          "name": "Tyrone Tracy Jr.",
+          "status": "IR",
+          "rank": 220
+        }
+      ],
+      "record": "5–8",
+      "projectedWins": 5.672000495080352,
+      "score": 68.32375875040911
+    },
+    {
+      "rosterId": 8,
+      "total": 71215,
+      "players": 53587,
+      "picks": 17628,
+      "age": 26.49130386101107,
+      "top": [
+        {
+          "name": "Caleb Williams",
+          "value": 7413
+        },
+        {
+          "name": "Puka Nacua",
+          "value": 6027
+        },
+        {
+          "name": "James Cook III",
+          "value": 5280
+        }
+      ],
+      "hurt": [
+        {
+          "name": "Puka Nacua",
+          "status": "IR",
+          "rank": 15
+        },
+        {
+          "name": "Tyler Shough",
+          "status": "Out",
+          "rank": 75
+        },
+        {
+          "name": "Cam Skattebo",
+          "status": "Out",
+          "rank": 89
+        }
+      ],
+      "record": "5–8",
+      "projectedWins": 5.332285300420874,
+      "score": 67.17502843141966
+    },
+    {
+      "rosterId": 9,
+      "total": 74810,
+      "players": 57182,
+      "picks": 17628,
+      "age": 26.204622083872543,
+      "top": [
+        {
+          "name": "Josh Allen",
+          "value": 9807
+        },
+        {
+          "name": "Malik Nabers",
+          "value": 6306
+        },
+        {
+          "name": "Bucky Irving",
+          "value": 5209
+        }
+      ],
+      "hurt": [
+        {
+          "name": "Jayden Daniels",
+          "status": "Out",
+          "rank": 22
+        },
+        {
+          "name": "Colston Loveland",
+          "status": "Out",
+          "rank": 47
+        },
+        {
+          "name": "Terrance Ferguson",
+          "status": "IR",
+          "rank": 137
+        }
+      ],
+      "record": "4–9",
+      "projectedWins": 4.473041156019324,
+      "score": 64.67958914859156
+    }
+  ],
+  "mvp": {
+    "1": {
+      "name": "Carnell Tate",
+      "points": 27.7
+    },
+    "2": {
+      "name": "Jordan Love",
+      "points": 23.76
+    },
+    "3": {
+      "name": "Justin Jefferson",
+      "points": 34.4
+    },
+    "4": {
+      "name": "Shedeur Sanders",
+      "points": 21.86
+    },
+    "5": {
+      "name": "Zach Charbonnet",
+      "points": 25.5
+    },
+    "6": {
+      "name": "Christian McCaffrey",
+      "points": 22.3
+    },
+    "7": {
+      "name": "Rome Odunze",
+      "points": 27.4
+    },
+    "8": {
+      "name": "Kirk Cousins",
+      "points": 21.68
+    },
+    "9": {
+      "name": "Josh Allen",
+      "points": 21.68
+    },
+    "10": {
+      "name": "Brock Purdy",
+      "points": 29.32
+    }
+  },
+  "recap": {
+    "headline": "Week 13 recap",
+    "featured": [
+      {
+        "matchup": 4,
+        "hook": "",
+        "body": "",
+        "receipts": [
+          {
+            "label": "Carnell Tate, pick 5.07",
+            "value": "27.70"
+          },
+          {
+            "label": "Kyren Williams, pick 5.02",
+            "value": "2.00"
+          },
+          {
+            "label": "Cam Ward on the bench",
+            "value": "26.10"
+          }
+        ]
+      },
+      {
+        "matchup": 3,
+        "hook": "",
+        "body": "",
+        "receipts": [
+          {
+            "label": "Shedeur Sanders, pick 18.07",
+            "value": "21.86"
+          },
+          {
+            "label": "Rico Dowdle, pick 13.06",
+            "value": "-0.20"
+          },
+          {
+            "label": "Pat Freiermuth on the bench",
+            "value": "12.80"
+          }
+        ]
+      },
+      {
+        "matchup": 1,
+        "hook": "",
+        "body": "",
+        "receipts": [
+          {
+            "label": "Zach Charbonnet, pick 14.01",
+            "value": "25.50"
+          },
+          {
+            "label": "Jaxon Smith-Njigba, pick 1.06",
+            "value": "4.20"
+          },
+          {
+            "label": "Isaac TeSlaa on the bench",
+            "value": "10.30"
+          }
+        ]
+      }
+    ],
+    "meme": null
+  },
+  "scout": {
+    "1": [
+      {
+        "kind": "draft",
+        "score": 6.67,
+        "text": "Jag took Jeremiyah Love 17th in the startup draft: 47.9 points this season. 8 picks later, Kartik took Joe Burrow: 281.6."
+      },
+      {
+        "kind": "got away",
+        "score": 5,
+        "text": "Keeping Jaylin Noel, dropped in Week 1, would have flipped 2 of Jag’s losses: Jag would be 9–4. Jaylin Noel is on Jorge’s roster now."
+      },
+      {
+        "kind": "projection",
+        "score": 4.13,
+        "text": "Jahmyr Gibbs has scored 325.4 for Jag, 20% more than Sleeper projected."
+      },
+      {
+        "kind": "swap",
+        "score": 4,
+        "text": "Starting Pat Bryant over Tyler Allgeier in the 3 weeks Jag had both would have made Jag 8–5, not 7–6."
+      },
+      {
+        "kind": "star",
+        "score": 4,
+        "text": "Take away Jahmyr Gibbs and Jag is 5–8, not 7–6. Jahmyr Gibbs has scored 17% of the team’s points."
+      },
+      {
+        "kind": "lore",
+        "score": 4,
+        "text": "Jag is 7–6. With The Schedule’s schedule, Jag would be 10–3. It’s in the name."
+      },
+      {
+        "kind": "got away",
+        "score": 4,
+        "text": "Keeping Roschon Johnson, dropped in Week 1, would have flipped Jag’s Week 6 loss to Cody: Roschon Johnson scored 13.50. Roschon Johnson is still a free agent."
+      },
+      {
+        "kind": "trade",
+        "score": 3.96,
+        "text": "Since the Week 4 trade, Patrick Mahomes and Jordan Mason (plus a 2027 1st) have scored 176.6 in Jag’s lineup. Daniel Jones, Kenneth Walker III and MarShawn Lloyd have scored 118.1 in Mateo’s."
+      },
+      {
+        "kind": "projection",
+        "score": 3.53,
+        "text": "Sleeper has projected Chris Godwin Jr. for 94.2 points on Jag’s roster. Chris Godwin Jr. has delivered 56.0."
+      },
+      {
+        "kind": "perfect",
+        "score": 3.5,
+        "text": "With the best possible lineup every week, Jag would be 10–3, not 7–6. 331.9 points have sat on the bench."
+      },
+      {
+        "kind": "units",
+        "score": 3,
+        "text": "Jag lost Week 9 by 2.40. 25 more rushing yards, or 61 passing yards, would have flipped it."
+      },
+      {
+        "kind": "costly call",
+        "score": 2.5,
+        "text": "Lost Week 9 to Andrew by 2.40 with Pat Bryant’s 13.60 on the bench. Greg Dulcich started and scored 3.40."
+      },
+      {
+        "kind": "steady",
+        "score": 2,
+        "text": "Jag has ranged from 101.3 to 198.8, the league’s biggest swings."
+      }
+    ],
+    "2": [
+      {
+        "kind": "draft",
+        "score": 5.37,
+        "text": "Andrew took Omarion Hampton 16th in the startup draft: 113.3 points this season. 9 picks later, Kartik took Joe Burrow: 281.6."
+      },
+      {
+        "kind": "projected",
+        "score": 5.08,
+        "text": "Sleeper had Andrew beating Jit by 16.3 in Week 13. Andrew lost by 23.70."
+      },
+      {
+        "kind": "swap",
+        "score": 5,
+        "text": "Starting C.J. Stroud over Drake Maye in the 8 weeks Andrew had both would have made Andrew 9–4, not 7–6, even though C.J. Stroud scored 12.1 fewer points."
+      },
+      {
+        "kind": "bench team",
+        "score": 5,
+        "text": "Andrew’s bench, playing as its own team, would be 3–10."
+      },
+      {
+        "kind": "draft",
+        "score": 4.8,
+        "text": "Andrew took C.J. Stroud with the 135th pick. C.J. Stroud has outscored 7 of the 10 first-rounders."
+      },
+      {
+        "kind": "perfect",
+        "score": 4.5,
+        "text": "With the best possible lineup every week, Andrew would be 12–1, not 7–6. 464.5 points have sat on the bench."
+      },
+      {
+        "kind": "multiverse",
+        "score": 4.5,
+        "text": "With Kartik’s schedule, Andrew would be 3–10, not 7–6."
+      },
+      {
+        "kind": "lore",
+        "score": 4,
+        "text": "Projection Champ, as advertised: 10–3 if every game had gone to Sleeper’s projections, 7–6 in real life."
+      },
+      {
+        "kind": "projection",
+        "score": 3.62,
+        "text": "Sleeper has projected Chase Brown for 164.7 points on Andrew’s roster. Chase Brown has delivered 124.1."
+      },
+      {
+        "kind": "projection",
+        "score": 3.5,
+        "text": "C.J. Stroud has scored 241.3 for Andrew, 18% more than Sleeper projected."
+      },
+      {
+        "kind": "heartbreak",
+        "score": 3.5,
+        "text": "Andrew won Week 8 with 103.58, a score that beat only the team Andrew played."
+      },
+      {
+        "kind": "units",
+        "score": 3,
+        "text": "Andrew beat Jag by 2.40 in Week 9: 25 rushing yards from a loss."
+      },
+      {
+        "kind": "costly call",
+        "score": 2.5,
+        "text": "Lost Week 11 to Jorge by 15.30 with Ted Hurst III’s 20.10 on the bench. Dalton Schultz started and scored 2.10."
+      }
+    ],
+    "3": [
+      {
+        "kind": "trade",
+        "score": 4.86,
+        "text": "Since the Week 1 trade, De'Zhaun Stribling (plus a 2027 2nd and a 2028 2nd) has scored 0.0 in Adi’s lineup. DJ Moore and Jonathon Brooks (plus a 2028 4th) have scored 94.5 in Jorge’s."
+      },
+      {
+        "kind": "draft",
+        "score": 4.71,
+        "text": "Adi took Drake London 21st in the startup draft: 146.1 points this season. 4 picks later, Kartik took Joe Burrow: 281.6."
+      },
+      {
+        "kind": "multiverse",
+        "score": 4.5,
+        "text": "With Jag’s schedule, Adi would be 1–12, not 5–8."
+      },
+      {
+        "kind": "multiverse",
+        "score": 4,
+        "text": "Adi is 5–8. With Cody’s schedule, Adi would be 8–5."
+      },
+      {
+        "kind": "perfect",
+        "score": 3.5,
+        "text": "With the best possible lineup every week, Adi would be 8–5, not 5–8. 233.6 points have sat on the bench."
+      },
+      {
+        "kind": "heartbreak",
+        "score": 3.5,
+        "text": "Adi won Week 5 with 112.96, a score that beat only the team Adi played."
+      },
+      {
+        "kind": "projection",
+        "score": 3.23,
+        "text": "Jonah Coleman has scored 116.3 for Adi, 36% more than Sleeper projected."
+      },
+      {
+        "kind": "projection",
+        "score": 3.06,
+        "text": "Sleeper has projected Gunnar Helm for 78.6 points on Adi’s roster. Gunnar Helm has delivered 52.2."
+      },
+      {
+        "kind": "trade",
+        "score": 3.05,
+        "text": "Since the Week 4 trade, Jaxon Smith-Njigba and Marvin Harrison Jr. (plus a 2027 2nd) have scored 180.3 in Adi’s lineup. Mike Evans, Drake London and Rashee Rice (plus a 2028 1st) have scored 202.1 in Kartik’s."
+      },
+      {
+        "kind": "star",
+        "score": 3,
+        "text": "Take away Trevor Lawrence and Adi is 4–9, not 5–8. Trevor Lawrence has scored 13% of the team’s points."
+      },
+      {
+        "kind": "trade",
+        "score": 2.58,
+        "text": "Since the Week 6 trade, Justin Jefferson and Breece Hall have scored 136.2 in Adi’s lineup. Travis Etienne Jr. and Amon-Ra St. Brown (plus a 2027 2nd) have scored 139.4 in Mateo’s."
+      },
+      {
+        "kind": "costly call",
+        "score": 2.5,
+        "text": "Lost Week 1 to Jag by 10.38 with Dontayvion Wicks’s 14.30 on the bench. De'Zhaun Stribling started and scored 0.00."
+      },
+      {
+        "kind": "units",
+        "score": 2,
+        "text": "Adi beat Kartik by 3.92 in Week 6: 40 rushing yards from a loss."
+      },
+      {
+        "kind": "steady",
+        "score": 2,
+        "text": "Adi has scored between 100.1 and 151.4 every week, the steadiest team in the league."
+      },
+      {
+        "kind": "rooms",
+        "score": 2,
+        "text": "Adi’s TEs have 95.1 points all season. Jit’s have 375.6."
+      }
+    ],
+    "4": [
+      {
+        "kind": "draft",
+        "score": 7.27,
+        "text": "Jit took A.J. Brown 24th in the startup draft: 18.3 points this season. 1 pick later, Kartik took Joe Burrow: 281.6."
+      },
+      {
+        "kind": "projected",
+        "score": 6,
+        "text": "If every game had gone to Sleeper’s projections, Jit would be 1–12. Jit is 8–5."
+      },
+      {
+        "kind": "projected",
+        "score": 5.08,
+        "text": "Sleeper had Jit losing Week 13 by 16.3. Jit won by 23.70."
+      },
+      {
+        "kind": "multiverse",
+        "score": 4.5,
+        "text": "With Mateo’s schedule, Jit would be 4–9, not 8–5."
+      },
+      {
+        "kind": "swap",
+        "score": 4,
+        "text": "Starting Blake Corum over Kalif Raymond in the 2 weeks Jit had both would have made Jit 9–4, not 8–5."
+      },
+      {
+        "kind": "star",
+        "score": 4,
+        "text": "Take away Dak Prescott and Jit is 6–7, not 8–5. Dak Prescott has scored 16% of the team’s points."
+      },
+      {
+        "kind": "ghost",
+        "score": 4,
+        "text": "Jit has started someone who didn’t play twice: A.J. Brown (Week 8) and Tee Higgins (Week 13)."
+      },
+      {
+        "kind": "got away",
+        "score": 4,
+        "text": "Keeping Joe Milton, dropped in Week 1, would have flipped Jit’s Week 12 loss to Mateo: Joe Milton scored 30.74. Joe Milton is on Jag’s roster now."
+      },
+      {
+        "kind": "projection",
+        "score": 3.8,
+        "text": "Blake Corum has scored 148.5 for Jit, 43% more than Sleeper projected."
+      },
+      {
+        "kind": "perfect",
+        "score": 3.5,
+        "text": "With the best possible lineup every week, Jit would be 11–2, not 8–5. 309.8 points have sat on the bench."
+      },
+      {
+        "kind": "heartbreak",
+        "score": 3.5,
+        "text": "Jit won Week 6 with 111.48, a score that beat only the team Jit played."
+      },
+      {
+        "kind": "projection",
+        "score": 3.28,
+        "text": "Sleeper has projected A.J. Brown for 50.4 points on Jit’s roster. A.J. Brown has delivered 18.3."
+      },
+      {
+        "kind": "units",
+        "score": 3,
+        "text": "Jit beat Arjun by 2.08 in Week 9: 21 rushing yards from a loss."
+      },
+      {
+        "kind": "costly call",
+        "score": 2.5,
+        "text": "Lost Week 5 to Adi by 9.22 with Blake Corum’s 14.70 on the bench. Kalif Raymond started and scored 1.90."
+      },
+      {
+        "kind": "rooms",
+        "score": 2,
+        "text": "Jit’s TEs lead the league with 375.6 points, 3.9 times the worst TE room."
+      }
+    ],
+    "5": [
+      {
+        "kind": "draft",
+        "score": 5.61,
+        "text": "Jorge took Emeka Egbuka 30th in the startup draft: 90.4 points this season. 7 picks later, Jit took Dak Prescott: 271.1."
+      },
+      {
+        "kind": "multiverse",
+        "score": 5,
+        "text": "With Kartik’s schedule, Jorge would be 4–9, not 9–4."
+      },
+      {
+        "kind": "trade",
+        "score": 4.86,
+        "text": "Since the Week 1 trade, DJ Moore and Jonathon Brooks (plus a 2028 4th) have scored 94.5 in Jorge’s lineup. De'Zhaun Stribling (plus a 2027 2nd and a 2028 2nd) has scored 0.0 in Adi’s."
+      },
+      {
+        "kind": "draft",
+        "score": 4.2,
+        "text": "Jorge took Jared Goff with the 71st pick. Jared Goff has outscored 7 of the 10 first-rounders."
+      },
+      {
+        "kind": "swap",
+        "score": 4,
+        "text": "Starting Rhamondre Stevenson over DJ Moore in the 2 weeks Jorge had both would have made Jorge 10–3, not 9–4."
+      },
+      {
+        "kind": "star",
+        "score": 4,
+        "text": "Take away CeeDee Lamb and Jorge is 7–6, not 9–4. CeeDee Lamb has scored 14% of the team’s points."
+      },
+      {
+        "kind": "projection",
+        "score": 3.61,
+        "text": "Emmett Johnson has scored 130.3 for Jorge, 45% more than Sleeper projected."
+      },
+      {
+        "kind": "multiverse",
+        "score": 3.5,
+        "text": "Jorge is 9–4. With Andrew’s schedule, Jorge would be 11–2."
+      },
+      {
+        "kind": "projection",
+        "score": 3.41,
+        "text": "Sleeper has projected Tucker Kraft for 135.6 points on Jorge’s roster. Tucker Kraft has delivered 100.4."
+      },
+      {
+        "kind": "heartbreak",
+        "score": 3,
+        "text": "Jorge won Week 12 with 115.22. 7 of the other 9 teams scored more."
+      },
+      {
+        "kind": "units",
+        "score": 3,
+        "text": "Jorge beat Arjun by 2.18 in Week 12: 22 rushing yards from a loss."
+      },
+      {
+        "kind": "costly call",
+        "score": 2.5,
+        "text": "Lost Week 4 to Adi by 12.38 with Rhamondre Stevenson’s 16.90 on the bench. Saquon Barkley started and scored 1.50."
+      }
+    ],
+    "6": [
+      {
+        "kind": "multiverse",
+        "score": 5,
+        "text": "Kartik is 5–8. With Andrew’s schedule, Kartik would be 10–3."
+      },
+      {
+        "kind": "draft",
+        "score": 4.9,
+        "text": "Kartik took Bryce Young with the 165th pick. Bryce Young has outscored 6 of the 10 first-rounders."
+      },
+      {
+        "kind": "cursed",
+        "score": 4.5,
+        "text": "4 of Kartik’s 8 losses came on the opponent’s best day of the season."
+      },
+      {
+        "kind": "swap",
+        "score": 4,
+        "text": "Starting Chig Okonkwo over Cade Otton in the 3 weeks Kartik had both would have made Kartik 6–7, not 5–8."
+      },
+      {
+        "kind": "star",
+        "score": 4,
+        "text": "Take away Joe Burrow and Kartik is 3–10, not 5–8. Joe Burrow has scored 15% of the team’s points."
+      },
+      {
+        "kind": "got away",
+        "score": 4,
+        "text": "Keeping Kimani Vidal, dropped in Week 1, would have flipped Kartik’s Week 6 loss to Adi: Kimani Vidal scored 5.50. Kimani Vidal is on Mateo’s roster now."
+      },
+      {
+        "kind": "projection",
+        "score": 3.6,
+        "text": "Joe Burrow has scored 281.6 for Kartik, 17% more than Sleeper projected."
+      },
+      {
+        "kind": "perfect",
+        "score": 3.5,
+        "text": "With the best possible lineup every week, Kartik would be 8–5, not 5–8. 232.2 points have sat on the bench."
+      },
+      {
+        "kind": "projected",
+        "score": 3.5,
+        "text": "Kartik would be 7–6 if every game had gone to Sleeper’s projections. Kartik is 5–8, with 5 losses as the favorite."
+      },
+      {
+        "kind": "projection",
+        "score": 3.22,
+        "text": "Sleeper has projected Rashee Rice for 81.8 points on Kartik’s roster. Rashee Rice has delivered 51.3."
+      },
+      {
+        "kind": "draft",
+        "score": 3.11,
+        "text": "Kartik took Jonathan Taylor 15th in the startup draft: 188.0 points this season. 5 picks later, Jorge took CeeDee Lamb: 243.5."
+      },
+      {
+        "kind": "trade",
+        "score": 3.05,
+        "text": "Since the Week 4 trade, Mike Evans, Drake London and Rashee Rice (plus a 2028 1st) have scored 202.1 in Kartik’s lineup. Jaxon Smith-Njigba and Marvin Harrison Jr. (plus a 2027 2nd) have scored 180.3 in Adi’s."
+      },
+      {
+        "kind": "heartbreak",
+        "score": 3,
+        "text": "Kartik scored 132.44 in Week 6, more than 7 of the other 9 teams, and lost to Adi."
+      },
+      {
+        "kind": "ghost",
+        "score": 3,
+        "text": "Kartik has started someone who didn’t play 3 times: Chig Okonkwo (Weeks 2 and 3) and Michael Pittman Jr. (Week 2)."
+      },
+      {
+        "kind": "units",
+        "score": 3,
+        "text": "Kartik beat Pranav by 1.08 in Week 9: 11 rushing yards from a loss."
+      },
+      {
+        "kind": "costly call",
+        "score": 2.5,
+        "text": "Lost Week 6 to Adi by 3.92 with Tyrone Tracy Jr.’s 17.50 on the bench. Cade Otton started and scored 1.40."
+      },
+      {
+        "kind": "rooms",
+        "score": 2,
+        "text": "Kartik’s RBs lead the league with 748.8 points, 2.4 times the worst RB room."
+      }
+    ],
+    "7": [
+      {
+        "kind": "draft",
+        "score": 5.15,
+        "text": "Mateo took Justin Herbert 23rd in the startup draft: 124.3 points this season. 2 picks later, Kartik took Joe Burrow: 281.6."
+      },
+      {
+        "kind": "swap",
+        "score": 5,
+        "text": "Starting Alvin Kamara over Mark Andrews in the 4 weeks Mateo had both would have made Mateo 9–4, not 7–6."
+      },
+      {
+        "kind": "lore",
+        "score": 5,
+        "text": "Even The Schedule can’t beat every schedule: with Kartik’s, it would be 2–11, not 7–6."
+      },
+      {
+        "kind": "projection",
+        "score": 4.95,
+        "text": "Chuba Hubbard has scored 244.5 for Mateo, 43% more than Sleeper projected."
+      },
+      {
+        "kind": "draft",
+        "score": 4.5,
+        "text": "Mateo took Chuba Hubbard with the 103rd pick. Chuba Hubbard has outscored 7 of the 10 first-rounders."
+      },
+      {
+        "kind": "perfect",
+        "score": 4,
+        "text": "With the best possible lineup every week, Mateo would be 11–2, not 7–6. 257.4 points have sat on the bench."
+      },
+      {
+        "kind": "got away",
+        "score": 4,
+        "text": "Keeping Ollie Gordon II, dropped in Week 3, would have flipped Mateo’s Week 4 loss to Kartik: Ollie Gordon II scored 17.00. Ollie Gordon II is on Jag’s roster now."
+      },
+      {
+        "kind": "trade",
+        "score": 3.96,
+        "text": "Since the Week 4 trade, Daniel Jones, Kenneth Walker III and MarShawn Lloyd have scored 118.1 in Mateo’s lineup. Patrick Mahomes and Jordan Mason (plus a 2027 1st) have scored 176.6 in Jag’s."
+      },
+      {
+        "kind": "projection",
+        "score": 3.33,
+        "text": "Sleeper has projected Justin Herbert for 157.5 points on Mateo’s roster. Justin Herbert has delivered 124.3."
+      },
+      {
+        "kind": "star",
+        "score": 3,
+        "text": "Take away Chuba Hubbard and Mateo is 6–7, not 7–6. Chuba Hubbard has scored 14% of the team’s points."
+      },
+      {
+        "kind": "heartbreak",
+        "score": 3,
+        "text": "Mateo won Week 7 with 116.20. 7 of the other 9 teams scored more."
+      },
+      {
+        "kind": "trade",
+        "score": 2.58,
+        "text": "Since the Week 6 trade, Travis Etienne Jr. and Amon-Ra St. Brown (plus a 2027 2nd) have scored 139.4 in Mateo’s lineup. Justin Jefferson and Breece Hall have scored 136.2 in Adi’s."
+      },
+      {
+        "kind": "costly call",
+        "score": 2.5,
+        "text": "Lost Week 10 to Andrew by 9.46 with Mark Andrews’s 16.20 on the bench. Brock Bowers started and scored 3.80."
+      },
+      {
+        "kind": "ghost",
+        "score": 2,
+        "text": "Mateo started Brock Bowers in Week 12, and Brock Bowers didn’t play."
+      },
+      {
+        "kind": "units",
+        "score": 2,
+        "text": "Mateo lost Week 4 by 6.36. 64 more rushing yards, or 160 passing yards, would have flipped it."
+      }
+    ],
+    "8": [
+      {
+        "kind": "draft",
+        "score": 5.9,
+        "text": "Pranav took Kirk Cousins with the 242nd pick. Kirk Cousins has outscored 7 of the 10 first-rounders."
+      },
+      {
+        "kind": "heartbreak",
+        "score": 5.5,
+        "text": "Pranav scored 133.14 in Week 13, more than 7 of the other 9 teams, and lost to Jag."
+      },
+      {
+        "kind": "star",
+        "score": 5,
+        "text": "Take away James Cook III and Pranav is 2–11, not 5–8. James Cook III has scored 12% of the team’s points."
+      },
+      {
+        "kind": "multiverse",
+        "score": 4.5,
+        "text": "Pranav is 5–8. With Andrew’s schedule, Pranav would be 9–4."
+      },
+      {
+        "kind": "swap",
+        "score": 4,
+        "text": "Starting KC Concepcion Jr. over Caleb Williams in the 2 weeks Pranav had both would have made Pranav 6–7, not 5–8, even though KC Concepcion Jr. scored 12.5 fewer points."
+      },
+      {
+        "kind": "ghost",
+        "score": 4,
+        "text": "Pranav has started someone who didn’t play 5 times: Puka Nacua (Week 2), Ladd McConkey (Weeks 9 and 10), Cam Skattebo (Week 9) and Trey Benson (Week 11)."
+      },
+      {
+        "kind": "got away",
+        "score": 4,
+        "text": "Keeping Greg Dulcich, dropped in Week 3, would have flipped Pranav’s Week 9 loss to Kartik: Greg Dulcich scored 3.40. Greg Dulcich is still a free agent."
+      },
+      {
+        "kind": "draft",
+        "score": 3.6,
+        "text": "Pranav took Puka Nacua 9th in the startup draft: 138.6 points this season. 5 picks later, Jit took Trey McBride: 218.4."
+      },
+      {
+        "kind": "perfect",
+        "score": 3.5,
+        "text": "With the best possible lineup every week, Pranav would be 8–5, not 5–8. 319.0 points have sat on the bench."
+      },
+      {
+        "kind": "projection",
+        "score": 3.32,
+        "text": "Sleeper has projected David Montgomery for 100.6 points on Pranav’s roster. David Montgomery has delivered 67.7."
+      },
+      {
+        "kind": "projection",
+        "score": 3.32,
+        "text": "Cam Ward has scored 192.4 for Pranav, 21% more than Sleeper projected."
+      },
+      {
+        "kind": "heartbreak",
+        "score": 3,
+        "text": "Pranav won Week 11 with 116.78. 7 of the other 9 teams scored more."
+      },
+      {
+        "kind": "units",
+        "score": 3,
+        "text": "Pranav beat Arjun by 2.86 in Week 11: 29 rushing yards from a loss."
+      },
+      {
+        "kind": "costly call",
+        "score": 2.5,
+        "text": "Lost Week 9 to Kartik by 1.08 with KC Concepcion Jr.’s 16.80 on the bench. Ladd McConkey started and scored 0.00."
+      }
+    ],
+    "9": [
+      {
+        "kind": "swap",
+        "score": 6,
+        "text": "Starting Devaughn Vele over Quentin Johnston in the 6 weeks Arjun had both would have made Arjun 7–6, not 4–9."
+      },
+      {
+        "kind": "got away",
+        "score": 5,
+        "text": "Keeping Devontez Walker, dropped in Week 8, would have flipped 2 of Arjun’s losses: Arjun would be 6–7. Devontez Walker is still a free agent."
+      },
+      {
+        "kind": "draft",
+        "score": 4.69,
+        "text": "Arjun took Malik Nabers 28th in the startup draft: 136.6 points this season. 9 picks later, Jit took Dak Prescott: 271.1."
+      },
+      {
+        "kind": "perfect",
+        "score": 4.5,
+        "text": "With the best possible lineup every week, Arjun would be 9–4, not 4–9. 382.6 points have sat on the bench."
+      },
+      {
+        "kind": "multiverse",
+        "score": 4,
+        "text": "With Kartik’s schedule, Arjun would be 1–12, not 4–9."
+      },
+      {
+        "kind": "got away",
+        "score": 4,
+        "text": "Keeping Ty Johnson, dropped in Week 5, would have flipped Arjun’s Week 11 loss to Pranav: Ty Johnson scored 9.20. Ty Johnson is still a free agent."
+      },
+      {
+        "kind": "projected",
+        "score": 3.5,
+        "text": "If every game had gone to Sleeper’s projections, Arjun would be 2–11. Arjun is 4–9."
+      },
+      {
+        "kind": "projection",
+        "score": 3.35,
+        "text": "Sleeper has projected Courtland Sutton for 85.7 points on Arjun’s roster. Courtland Sutton has delivered 52.0."
+      },
+      {
+        "kind": "projection",
+        "score": 3.33,
+        "text": "Bucky Irving has scored 213.6 for Arjun, 18% more than Sleeper projected."
+      },
+      {
+        "kind": "star",
+        "score": 3,
+        "text": "Take away Josh Allen and Arjun is 3–10, not 4–9. Josh Allen has scored 16% of the team’s points."
+      },
+      {
+        "kind": "units",
+        "score": 3,
+        "text": "Arjun lost Week 12 by 2.18. 22 more rushing yards, or 55 passing yards, would have flipped it."
+      },
+      {
+        "kind": "costly call",
+        "score": 2.5,
+        "text": "Lost Week 12 to Jorge by 2.18 with J.J. McCarthy’s 12.62 on the bench. Josh Allen started and scored 3.54."
+      },
+      {
+        "kind": "ghost",
+        "score": 2.5,
+        "text": "Arjun has started someone who didn’t play twice: Quentin Johnston (Week 5) and RJ Harvey (Week 8)."
+      },
+      {
+        "kind": "rooms",
+        "score": 2,
+        "text": "Arjun’s WRs have 336.7 points all season. Cody’s have 693.6."
+      }
+    ],
+    "10": [
+      {
+        "kind": "draft",
+        "score": 7.21,
+        "text": "Cody took De'Von Achane 19th in the startup draft: 21.1 points this season. 6 picks later, Kartik took Joe Burrow: 281.6."
+      },
+      {
+        "kind": "star",
+        "score": 4,
+        "text": "Take away Brock Purdy and Cody is 6–7, not 8–5. Brock Purdy has scored 14% of the team’s points."
+      },
+      {
+        "kind": "projection",
+        "score": 3.64,
+        "text": "Brock Purdy has scored 254.5 for Cody, 19% more than Sleeper projected."
+      },
+      {
+        "kind": "multiverse",
+        "score": 3.5,
+        "text": "Cody is 8–5. With Jit’s schedule, Cody would be 10–3."
+      },
+      {
+        "kind": "multiverse",
+        "score": 3.5,
+        "text": "With Kartik’s schedule, Cody would be 6–7, not 8–5."
+      },
+      {
+        "kind": "projected",
+        "score": 3.5,
+        "text": "Cody would be 10–3 if every game had gone to Sleeper’s projections. Cody is 8–5, with 3 losses as the favorite."
+      },
+      {
+        "kind": "cursed",
+        "score": 3.5,
+        "text": "2 of Cody’s 5 losses came on the opponent’s best day of the season."
+      },
+      {
+        "kind": "projection",
+        "score": 3.34,
+        "text": "Sleeper has projected Baker Mayfield for 137.9 points on Cody’s roster. Baker Mayfield has delivered 104.2."
+      },
+      {
+        "kind": "perfect",
+        "score": 3,
+        "text": "With the best possible lineup every week, Cody would be 10–3, not 8–5. 332.9 points have sat on the bench."
+      },
+      {
+        "kind": "heartbreak",
+        "score": 3,
+        "text": "Cody scored 151.04 in Week 2, more than 7 of the other 9 teams, and lost to Kartik."
+      },
+      {
+        "kind": "bench team",
+        "score": 3,
+        "text": "Cody’s bench, playing as its own team, would be 1–12."
+      },
+      {
+        "kind": "ghost",
+        "score": 2.5,
+        "text": "Cody has started someone who didn’t play twice: Terry McLaurin (Week 4) and Jalon Daniels (Week 8)."
+      },
+      {
+        "kind": "rooms",
+        "score": 2,
+        "text": "Cody’s RBs have 316.8 points all season. Kartik’s have 748.8."
+      },
+      {
+        "kind": "rooms",
+        "score": 2,
+        "text": "Cody’s WRs lead the league with 693.6 points, 2.1 times the worst WR room."
+      }
+    ]
+  }
+}
