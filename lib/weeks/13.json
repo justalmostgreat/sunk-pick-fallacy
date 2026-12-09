@@ -618,12 +618,12 @@
     }
   },
   "recap": {
-    "headline": "Week 13 recap",
+    "headline": "WEEK 13 RECAP 🚨 ALL SIX PLAYOFF TICKETS ARE PUNCHED 🎟 Four teams eliminated, one week left for the byes, and a quick look back at the draft picks that sent folks to Cancun 🫡✈",
     "featured": [
       {
         "matchup": 4,
-        "hook": "",
-        "body": "",
+        "hook": "WELCOME TO CANCUN, PRANAV ✈",
+        "body": "I beat Pranav 172.80–133.14 for the week high, locked up a playoff spot at 7–6 (4th, #1 in the league in points at 1,929.34), and even left Pat Bryant's 27.50 chilling on my bench. Carnell Tate (pick 5.07) went off for 27.70 and 134th pick Tyler Allgeier added 21.30. Pranav's 133.14 would've beaten seven of the other nine teams and STILL caught a 39.66-point L, with Cam Ward's 26.10 sitting on his bench and Kyren Williams dropping 2.00 💀 And since I took Jeremiyah Love at 2.07 (47.9 pts, IR) and Jaxson Dart in the 7th (27.4 pts, IR) and STILL made it, let's hand out some flowers: Pranav, shoutout for taking Puka Nacua at 1.09 (138.6 pts, currently on IR) and Ladd McConkey in the 4th (80.3 pts), plus starting FIVE ghost starters this season, for the league 🫡",
         "receipts": [
           {
             "label": "Carnell Tate, pick 5.07",
@@ -640,9 +640,28 @@
         ]
       },
       {
+        "matchup": 5,
+        "hook": "WINNING THE GAME, LOSING THE SEASON 💀",
+        "body": "Kartik beat Mateo 132.34–114.38 behind CMC (22.30), 165th pick Bryce Young (20.20), and Drake London (18.80), and STILL got mathematically eliminated at 5–8 😭 Mateo got a big fat 0.00 from Michael Penix Jr., dropped to 5th at 7–6, and clinched the playoffs anyway. Meanwhile Kartik has the SECOND-MOST points in the entire league (1,854.78, more than five of the six playoff teams!) paired with a league-worst 1,963.02 points against. With Andrew's schedule he's 10–3. Instead he's 7th.",
+        "receipts": [
+          {
+            "label": "Christian McCaffrey, pick 4.06",
+            "value": "22.30"
+          },
+          {
+            "label": "Michael Penix Jr., pick 21.03",
+            "value": "0.00"
+          },
+          {
+            "label": "Mason Rudolph on the bench",
+            "value": "13.64"
+          }
+        ]
+      },
+      {
         "matchup": 3,
-        "hook": "",
-        "body": "",
+        "hook": "THE PLAYOFF BUST BOWL 🪄",
+        "body": "Jit beat Andrew 113.08–89.38 after Sleeper made Andrew a 16.3-point favorite. Payback for Week 4, and the week's lowest score for Projection Champ (Rico Dowdle -0.20, Pickens 3.80, Omarion Hampton 4.90). Jit started Tee Higgins, WHO DIDN'T EVEN PLAY, and still won by 23.70 behind 177th pick Shedeur Sanders (21.86) 😭 Sleeper says Jit should be 1–12; he's 8–5 in THIRD, even after taking Lamar Jackson at 1.07 (79.1 pts, IR) and A.J. Brown at 3.04 (18.3 pts all season, ONE pick before Joe Burrow). Both somehow still clinched. Andrew, shoutout for taking Omarion Hampton at 2.06 (113.3 pts) and still sneaking in at 6th. And Jit, shoutout for drafting A.J. Brown one pick before Burrow and proving projections aren't real 🫡",
         "receipts": [
           {
             "label": "Shedeur Sanders, pick 18.07",
@@ -657,28 +676,17 @@
             "value": "12.80"
           }
         ]
-      },
-      {
-        "matchup": 1,
-        "hook": "",
-        "body": "",
-        "receipts": [
-          {
-            "label": "Zach Charbonnet, pick 14.01",
-            "value": "25.50"
-          },
-          {
-            "label": "Jaxon Smith-Njigba, pick 1.06",
-            "value": "4.20"
-          },
-          {
-            "label": "Isaac TeSlaa on the bench",
-            "value": "10.30"
-          }
-        ]
       }
     ],
-    "meme": null
+    "meme": {
+      "rosterId": 8,
+      "caption": "WE HAVE THE WATCH. SEE YOU IN VALHALLA.",
+      "src": "/assets/week-13.webp",
+      "alt": "Cream-and-forest-green meme: Kash Patel at a microphone gazing dramatically up into glowing Valhalla clouds where four eliminated managers float in medallions labeled Pranav (Puka 1.09, 5 ghosts), Kartik (#2 pts, 1,854.78), Adi (Stribling 0.0 pts), and Arjun (4–9, 5 straight L's), captioned \"WE HAVE THE WATCH. SEE YOU IN VALHALLA.\"",
+      "width": 864,
+      "height": 1152
+    },
+    "cover": "meme"
   },
   "scout": {
     "1": [
