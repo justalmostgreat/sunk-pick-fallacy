@@ -13,6 +13,7 @@ import w10 from "./10.json";
 import w11 from "./11.json";
 import w12 from "./12.json";
 import w13 from "./13.json";
+import w14 from "./14.json";
 
 export type Recap = {
   headline: string;
@@ -35,4 +36,4 @@ export type Snapshot = {
 };
 
 // Oldest first. After `node scripts/snapshot.mjs <week>`, import the new file here.
-export const weeks = [w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13] as Snapshot[];
+export const weeks = [w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14] as Snapshot[];
