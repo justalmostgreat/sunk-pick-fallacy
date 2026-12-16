@@ -33,10 +33,20 @@ const OVAL_COPY: Record<string, string> = {
   "/assets/week-13.webp": "/assets/week-13-cover.webp", // upper medallions pulled into the oval arc with single-word labels, top header dropped, caption restacked on a faded foot
 };
 
+// Covers shown whole and big in a square-cornered frame instead of the oval, for posters lettered edge to edge.
+const SQUARE_COVER = new Set([
+  "/assets/week-14.webp", // the six-panel "Choose your fighter" playoff poster
+]);
+
 export function Cover({ items, meme, children }: { items: ReactNode[]; meme?: Meme | null; children: ReactNode }) {
   return <header className="cover">
     <p className="topline">{items.map((t, i) => <span key={i}>{i > 0 && <i aria-hidden="true">★</i>}{t}</span>)}</p>
-    {meme
+    {meme?.src && SQUARE_COVER.has(meme.src)
+      ? <div className="vignette poster">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static duotone, same as the story's */}
+        <img src={meme.src} alt={meme.alt ?? meme.caption} width={meme.width} height={meme.height} fetchPriority="high" />
+      </div>
+      : meme
       ? <div className="vignette meme" role="img" aria-label={meme.alt ?? "Reaction photo: a man in a blazer doubled over, laughing and wincing"}><span style={meme.src ? {
         backgroundImage: `url(${OVAL_COPY[meme.src] ?? meme.src})`,
       } : undefined} /></div>
