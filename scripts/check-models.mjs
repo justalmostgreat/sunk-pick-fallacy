@@ -76,6 +76,37 @@ const tuesday = { ...idle, matchups: idle.matchups.map(m => ({ ...m, points: 0, 
 assert.deepEqual(liveStandings(tuesday).map(r => r.rosterId), kickoffStandings(tuesday).map(r => r.rosterId));
 assert.ok(liveStandings(tuesday).every(r => r.projected === null && r.week.state === "pre"));
 
+// The playoffs: the table is the finished regular season before kickoff, during the games, and after Sleeper scores them.
+// Team 1 (0–1) plays team 2 (1–0); teams 3 and 4 have no opponent and share a null matchup_id.
+const bye = (roster_id, id, points) => ({ roster_id, matchup_id: null, points, starters: [id], players_points: points ? { [id]: points } : {} });
+const round = { ...input, playoffs: true, rosters: idle.rosters, projections: [...projections, player("c1", "KC", 5), player("c2", "KC", 40)],
+  matchups: [...matchups, bye(3, "c1", 12), bye(4, "c2", 60)] };
+const over = new Map([...clock].map(([team]) => [team, 0]));
+const stages = {
+  before: { ...round, countWeek: true, matchups: round.matchups.map(m => ({ ...m, points: 0, players_points: {} })), clock: new Map([...clock].map(([team]) => [team, 1])) },
+  during: { ...round, countWeek: true },
+  final: { ...round, countWeek: true, clock: over },
+  scored: { ...round, countWeek: false, clock: over }, // Sleeper has scored the week and left every record alone
+};
+const official = [[2, 1, 0, 90], [3, 1, 0, 50], [4, 0, 1, 200], [1, 0, 1, 100]];
+for (const [stage, playoffWeek] of Object.entries(stages)) {
+  const table = liveStandings(playoffWeek), start = kickoffStandings(playoffWeek);
+  for (const t of [table, start]) assert.deepEqual(t.map(r => [r.rosterId, r.wins, r.losses, r.pf]), official, `${stage}: the seeds moved`); // so no arrows either
+  assert.ok(table.every(r => r.projected === null), `${stage}: a playoff game reached a record`);
+  // The games themselves stay on the table.
+  const [r2, r3, r4, r1] = table;
+  assert.deepEqual([r1.week.opponent, r2.week.opponent, r3.week.opponent, r4.week.opponent], [2, 1, null, null], stage);
+  assert.equal(r1.week.state, { before: "pre", during: "live" }[stage] ?? "final");
+  assert.deepEqual([r1.week.points, r2.week.oppPoints, r4.week.points], stage === "before" ? [0, 0, 0] : [33, 33, 60]);
+  assert.ok(Math.abs(r1.week.winProb + r2.week.winProb - 1) < 1e-9 && r1.week.winProb > 0.5);
+}
+// The same games in the regular season do move it, so the cases above can fail.
+assert.notDeepEqual(liveStandings({ ...stages.during, playoffs: false }).map(r => r.rosterId), official.map(([id]) => id));
+assert.notDeepEqual(kickoffStandings({ ...stages.scored, playoffs: false }).map(r => [r.rosterId, r.wins, r.losses, r.pf]), official);
+// A round Sleeper hasn't drawn yet: ten nulls, no games, same seeds.
+const undrawn = liveStandings({ ...stages.before, matchups: stages.before.matchups.map(m => ({ ...m, matchup_id: null })) });
+assert.deepEqual(undrawn.map(r => [r.rosterId, r.week.opponent]), official.map(([id]) => [id, null]));
+
 const values = [
   { player: { name: "Star", sleeperId: "s", position: "QB", maybeAge: 24 }, value: 9000, redraftValue: 0, overallRank: 5 }, // out for the season
   { player: { name: "Vet", sleeperId: "v", position: "RB", maybeAge: 30 }, value: 1000, redraftValue: 5000, overallRank: 150 },
@@ -112,7 +143,7 @@ const weeks = [
 ];
 const row = (rosterId, total, picks, age) => ({ rosterId, total, picks, age, players: total - picks, score: 0, record: "", projectedWins: 0, top: [], hurt: [] });
 const dynasty = [row(1, 900, 100, 24), row(2, 800, 300, 27), row(3, 700, 200, 25), row(4, 600, 150, 26)];
-const said = [...noteCandidates({ weeks, dynasty, first: { 1: "Jag" } })].flatMap(([id, cs]) => cs.map(c => `${id}:${c.text}`));
+const said = [...noteCandidates({ weeks, dynasty, first: { 1: "Jag" }, playoffStart: 15 })].flatMap(([id, cs]) => cs.map(c => `${id}:${c.text}`));
 assert.ok(said.includes("1:Won 2 straight."));
 assert.ok(said.includes("1:Ace has been the top scorer every week, 65.00 total."));
 assert.ok(said.includes("1:Averaging 125.0 a week, worst in the league."));
@@ -120,18 +151,18 @@ assert.ok(said.includes("4:Lost 2 straight."));
 assert.ok(said.includes("4:4–2 against the whole league, 0–2 in real life. Unlucky.")); // 140 and 145 beat most of the league
 assert.ok(!said.some(s => s.startsWith("1:") && s.includes("Unlucky")));
 for (let s = 0; s < 60; s++) {
-  const notes = scoutNotes({ weeks, dynasty, first: {}, seed: s / 60 });
+  const notes = scoutNotes({ weeks, dynasty, first: {}, playoffStart: 15, seed: s / 60 });
   assert.equal(notes.size, 4);
   const kinds = [...notes.values()].map(n => n.kind);
   assert.ok(kinds.every(k => kinds.filter(x => x === k).length <= 2)); // variety
 }
-assert.deepEqual(scoutNotes({ weeks, dynasty, first: {}, seed: 0.42 }), scoutNotes({ weeks, dynasty, first: {}, seed: 0.42 })); // same seed, same notes
+assert.deepEqual(scoutNotes({ weeks, dynasty, first: {}, playoffStart: 15, seed: 0.42 }), scoutNotes({ weeks, dynasty, first: {}, playoffStart: 15, seed: 0.42 })); // same seed, same notes
 // Season-long notes: four teams, two weeks, lineup QB / RB / FLEX.
 const mu = (roster_id, matchup_id, starters, pp, bench = []) => ({ roster_id, matchup_id, starters, players: [...starters, ...bench], players_points: pp, points: starters.reduce((a, p) => a + pp[p], 0) });
 const people = Object.fromEntries([["q", "QB"], ["r", "RB"], ["w", "WR"], ["d", "WR"]].flatMap(([k, position]) => [1, 2, 3, 4, 9].map(i => [`${k}${i}`, { name: `${k.toUpperCase()} ${i}`, position }])));
 const played = Object.fromEntries(Object.keys(people).map(p => [p, { points: 0, played: true }]));
 const season = {
-  week: 2, slots: ["QB", "RB", "FLEX", "BN", "BN"], scoring: { rush_yd: 0.1, pass_yd: 0.04 },
+  week: 2, playoffStart: 15, slots: ["QB", "RB", "FLEX", "BN", "BN"], scoring: { rush_yd: 0.1, pass_yd: 0.04 },
   teams: { 1: "One", 2: "Two", 3: "Three", 4: "Four" }, first: { 1: "Jag", 2: "Andrew", 4: "Cody" },
   matchups: [
     [mu(1, 1, ["q1", "r1", "w1"], { q1: 20, r1: 2, w1: 10, r9: 15, d2: 0 }, ["r9", "d2"]), mu(2, 1, ["q2", "r2", "w2"], { q2: 25, r2: 10, w2: 5, d1: 0 }, ["d1"]),
@@ -169,10 +200,43 @@ assert.ok(!gameOf(2).tags.includes("playoff line"));
 assert.ok(report.around.some(a => a.startsWith("In the playoffs today: ")));
 assert.ok(report.games.every(g => g.angles.every(a => a.trim() !== "---"))); // readers.mjs inserts above the first "---"
 
+// The same league with Week 3 as its first playoff week: Andrew knocks out Jag by 2 while Three and Cody sit on byes.
+const third = [mu(1, 1, ["q1", "r1", "w1"], { q1: 20, r1: 2, w1: 10, r9: 15 }, ["r9"]), mu(2, 1, ["q2", "r2", "w2"], { q2: 20, r2: 9, w2: 5 }),
+  mu(3, null, ["q3", "r3", "w3"], { q3: 25, r3: 10, w3: 5 }), mu(4, null, ["q4", "r4", "w4"], { q4: 10, r4: 5, w4: 5 })];
+const bracket = { ...season, week: 3, playoffStart: 3, matchups: [...season.matchups, third], moves: [...season.moves, []],
+  projected: [{}, {}, { q1: 30, r1: 9, w1: 9, q2: 20, r2: 9, w2: 9 }], stats: [...season.stats, { ...played, d2: { points: 13, played: true } }] };
+const post = deepNotes(bracket);
+const records = text => [...text.matchAll(/\b(\d+)–(\d+)(?:–(\d+))?\b/g)].map(m => Number(m[1]) + Number(m[2]) + Number(m[3] ?? 0));
+const stated = Object.values(post).flat().flatMap(c => records(c.text));
+assert.ok(stated.length >= 4 && stated.every(n => n === 2), `a playoff game in a record: ${stated}`);
+assert.deepEqual(post[1].filter(c => c.kind === "swap").map(c => c.text), textOf(1, "swap")); // still two weeks, still 2–0 against 0–2
+// One playoff game is still worth a note: the bench call, the margin, the projections, a dropped player.
+const jag = post[1].map(c => c.text);
+assert.ok(jag.includes("Lost Week 3 to Andrew by 2.00 with R 9’s 15.00 on the bench. R 1 started and scored 2.00."));
+assert.ok(jag.includes("Jag lost Week 3 by 2.00. 21 more rushing yards, or 51 passing yards, would have flipped it."));
+assert.ok(jag.includes("Sleeper had Jag beating Andrew by 10.0 in Week 3. Jag lost by 2.00."));
+assert.ok(jag.includes("Jag dropped D 2 in Week 1. D 2’s 13.00 in Week 3 would have beaten Andrew instead of losing by 2.00. D 2 is still a free agent."));
+// Flips in both seasons: every one is a win, and only the regular-season one is in the record.
+const both = deepNotes({ ...bracket, stats: [season.stats[0], { ...season.stats[1], d2: { points: 14, played: true } }, bracket.stats[2]] });
+assert.ok(both[1].some(c => c.text.includes("That’s 2 wins D 2 would have added: Jag would be 1–1 in the regular season.")));
+// The Tuesday report: one real game, the final seeds, and nobody moving or crossing the line.
+const knockout = weekReport(bracket, { commissioner: 1, playoffTeams: 2 });
+assert.deepEqual(knockout.games.map(g => [g.winner, g.loser]), [[2, 1]]);
+assert.ok(knockout.around.includes("Final seeds: Three 2–0, Andrew 1–1. Missed the playoffs: Cody 1–1, Jag 0–2."));
+assert.ok(!knockout.around.some(a => a.startsWith("On the move")) && !knockout.games[0].tags.includes("playoff line"));
+assert.ok(knockout.games[0].angles.includes("Regular season: Andrew 1–1, 2nd · Jag 0–2, 4th."));
+assert.ok(knockout.games[0].tags.includes("bench flip") && knockout.games[0].tags.includes("nail-biter by 2.00"));
+
 // The saved notes join the draw, and the picks still respect the two-per-kind cap.
 const withDeep = [...weeks.slice(0, -1), { ...weeks.at(-1), scout: { 1: [{ kind: "swap", score: 5, text: "Saved note." }] } }];
-assert.ok(noteCandidates({ weeks: withDeep, dynasty, first: {} }).get(1).some(c => c.text === "Saved note."));
-assert.ok(Array.from({ length: 40 }, (_, s) => scoutNotes({ weeks: withDeep, dynasty, first: {}, seed: s / 40 }).get(1).text).includes("Saved note."));
+assert.ok(noteCandidates({ weeks: withDeep, dynasty, first: {}, playoffStart: 15 }).get(1).some(c => c.text === "Saved note."));
+assert.ok(Array.from({ length: 40 }, (_, s) => scoutNotes({ weeks: withDeep, dynasty, first: {}, playoffStart: 15, seed: s / 40 }).get(1).text).includes("Saved note."));
+
+// A playoff week on the page: it counts toward a run of results, never toward a record or the points faced.
+const postseason = { weeks: [...weeks, { ...snap(3, [final(1, 2, 4, 200, 190)]), byes: [{ rosterId: 1, points: 90 }, { rosterId: 3, points: 80 }] }], dynasty, first: {}, playoffStart: 3 };
+const four = noteCandidates(postseason).get(4).map(c => c.text);
+assert.ok(four.includes("4–2 against the whole league, 0–2 in real life. Unlucky.") && four.includes("Lost 3 straight."));
+assert.ok(four.some(t => t.startsWith("Has faced 310.00 points, the most in the league."))); // 150 + 160, not the playoff 200
 
 // A playoff week: four real games and two byes. The byes share a null matchup_id and must never become a game.
 const scored = (roster_id, matchup_id, points) => ({ roster_id, matchup_id, points });
@@ -196,6 +260,8 @@ for (const w of frozen) {
   assert.equal(new Set(ids).size, ids.length, `Week ${w.week}: a team appears twice`);
   assert.ok((w.recap?.featured ?? []).every(f => w.finals.some(g => g.matchup === f.matchup)), `Week ${w.week}: a story without a game`);
   assert.ok(w.standings.every(t => t.wins + t.losses + t.ties <= 14), `Week ${w.week}: a playoff result in the regular-season table`);
+  const games = Math.min(w.week, 14);
+  for (const c of Object.values(w.scout ?? {}).flat()) assert.ok(records(c.text).every(n => n === games), `Week ${w.week}: not a ${games}-game record in "${c.text}"`);
 }
 
 // Blurb parser: the real formats from the Week 1 and Week 2 blurbs.

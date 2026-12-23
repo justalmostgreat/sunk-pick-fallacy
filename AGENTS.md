@@ -79,6 +79,9 @@ omitting `meme:` removes it. The parser strips quoted email history and reports 
   a blank line starts a new paragraph; the blurb importer collapses them, so put them back in the JSON afterwards.
 - `lib/weeks/<N>.json` `byes`: teams Sleeper gave no opponent (null `matchup_id`), from `lib/finals.ts`. Never pair them. Frozen standings
   stop at the regular season; playoff scores only appear in the finals.
+- Playoff weeks never touch a record. From Sleeper's `playoff_week_start` on, the live table keeps the final seeds (`playoffs` in
+  `lib/live.ts`) while each row still shows its live matchup, and every record in a scout's note or the Tuesday report, real or
+  what-if, uses `regular()` in `lib/deep-notes.ts` and `lib/insights.ts`. Notes about one game do include playoff games.
 - The Court (home page only, `.court` in `app/globals.css`): the throne under rank 1, the watchman under rank 10, the Wall at the
   playoff line, and `OFFICES` by dynasty rank in `components/program.tsx`. All follow the rank, never a manager. Back issues stay plain.
 - `lib/insights.ts` `WEIGHT`: how often each kind of scout's note comes up (the commissioner's ratings; 1 = full rate).

@@ -681,7 +681,7 @@
       {
         "kind": "got away",
         "score": 7.5,
-        "text": "Jag dropped Anthony Richardson Sr. in Week 2. Anthony Richardson Sr.’s 16.40 in Week 15 would have beaten Mateo instead of losing by 9.48. That’s 2 wins Anthony Richardson Sr. would have added: Jag would be 9–6. Anthony Richardson Sr. is on Jit’s roster now."
+        "text": "Jag dropped Anthony Richardson Sr. in Week 2. Anthony Richardson Sr.’s 16.40 in Week 15 would have beaten Mateo instead of losing by 9.48. That’s 2 wins Anthony Richardson Sr. would have added: Jag would be 8–6 in the regular season. Anthony Richardson Sr. is on Jit’s roster now."
       },
       {
         "kind": "draft",
@@ -699,11 +699,6 @@
         "text": "Jag dropped Harrison Wallace III in Week 13. Harrison Wallace III’s 16.90 in Week 15 would have beaten Mateo instead of losing by 9.48. Harrison Wallace III is on Jorge’s roster now."
       },
       {
-        "kind": "swap",
-        "score": 6,
-        "text": "Starting Joe Milton over Geno Smith in the 4 weeks Jag had both would have made Jag 9–6, not 7–8, even though Joe Milton scored 2.8 fewer points."
-      },
-      {
         "kind": "heartbreak",
         "score": 6,
         "text": "Jag scored 168.10 in Week 15, enough to beat every team except the one Jag played."
@@ -716,12 +711,7 @@
       {
         "kind": "got away",
         "score": 5,
-        "text": "Keeping Jaylin Noel, dropped in Week 1, would have flipped 2 of Jag’s losses: Jag would be 9–6. Jaylin Noel is on Jorge’s roster now."
-      },
-      {
-        "kind": "perfect",
-        "score": 4.5,
-        "text": "With the best possible lineup every week, Jag would be 12–3, not 7–8. 403.1 points have sat on the bench."
+        "text": "Keeping Jaylin Noel, dropped in Week 1, would have flipped 2 of Jag’s losses: Jag would be 9–5. Jaylin Noel is on Jorge’s roster now."
       },
       {
         "kind": "projection",
@@ -729,14 +719,24 @@
         "text": "Jahmyr Gibbs has scored 354.1 for Jag, 21% more than Sleeper projected."
       },
       {
-        "kind": "star",
+        "kind": "swap",
         "score": 4,
-        "text": "Take away Jahmyr Gibbs and Jag is 5–10, not 7–8. Jahmyr Gibbs has scored 16% of the team’s points."
+        "text": "Starting Pat Bryant over Tyler Allgeier in the 3 weeks Jag had both would have made Jag 8–6, not 7–7."
       },
       {
-        "kind": "multiverse",
+        "kind": "perfect",
         "score": 4,
-        "text": "Jag is 7–8. With Adi’s schedule, Jag would be 10–5."
+        "text": "With the best possible lineup every week, Jag would be 11–3, not 7–7. 354.1 points have sat on the bench."
+      },
+      {
+        "kind": "star",
+        "score": 4,
+        "text": "Take away Jahmyr Gibbs and Jag is 5–9, not 7–7. Jahmyr Gibbs has scored 16% of the team’s points."
+      },
+      {
+        "kind": "lore",
+        "score": 4,
+        "text": "Jag is 7–7. With The Schedule’s schedule, Jag would be 10–4. It’s in the name."
       },
       {
         "kind": "got away",
@@ -761,7 +761,7 @@
       {
         "kind": "projected",
         "score": 3.5,
-        "text": "Jag would be 9–6 if every game had gone to Sleeper’s projections. Jag is 7–8, with 4 losses as the favorite."
+        "text": "Jag would be 9–5 if every game had gone to Sleeper’s projections. Jag is 7–7, with 4 losses as the favorite."
       },
       {
         "kind": "units",
@@ -776,14 +776,9 @@
         "text": "Andrew took Omarion Hampton 16th in the startup draft: 132.3 points this season. 9 picks later, Kartik took Joe Burrow: 312.4."
       },
       {
-        "kind": "perfect",
-        "score": 5.5,
-        "text": "With the best possible lineup every week, Andrew would be 14–1, not 7–8. 554.3 points have sat on the bench."
-      },
-      {
         "kind": "swap",
         "score": 5,
-        "text": "Starting C.J. Stroud over Drake Maye in the 8 weeks Andrew had both would have made Andrew 9–6, not 7–8, even though C.J. Stroud scored 12.1 fewer points."
+        "text": "Starting C.J. Stroud over Drake Maye in the 8 weeks Andrew had both would have made Andrew 9–5, not 7–7, even though C.J. Stroud scored 12.1 fewer points."
       },
       {
         "kind": "costly call",
@@ -791,9 +786,14 @@
         "text": "Lost Week 15 to Jit by 17.42 with Khalil Shakir’s 22.50 on the bench. Omar Cooper Jr. started and scored 1.90."
       },
       {
+        "kind": "perfect",
+        "score": 5,
+        "text": "With the best possible lineup every week, Andrew would be 13–1, not 7–7. 513.4 points have sat on the bench."
+      },
+      {
         "kind": "bench team",
         "score": 5,
-        "text": "Andrew’s bench, playing as its own team, would be 3–12."
+        "text": "Andrew’s bench, playing as its own team, would be 3–11."
       },
       {
         "kind": "draft",
@@ -803,12 +803,12 @@
       {
         "kind": "multiverse",
         "score": 4.5,
-        "text": "With Kartik’s schedule, Andrew would be 3–12, not 7–8."
+        "text": "With Kartik’s schedule, Andrew would be 3–11, not 7–7."
       },
       {
         "kind": "lore",
         "score": 4,
-        "text": "Projection Champ, as advertised: 10–5 if every game had gone to Sleeper’s projections, 7–8 in real life."
+        "text": "Projection Champ, as advertised: 10–4 if every game had gone to Sleeper’s projections, 7–7 in real life."
       },
       {
         "kind": "projection",
@@ -818,7 +818,7 @@
       {
         "kind": "multiverse",
         "score": 3.5,
-        "text": "Andrew is 7–8. With Jit’s schedule, Andrew would be 9–6."
+        "text": "Andrew is 7–7. With Jit’s schedule, Andrew would be 9–5."
       },
       {
         "kind": "heartbreak",
@@ -840,17 +840,12 @@
       {
         "kind": "got away",
         "score": 7.5,
-        "text": "Adi dropped Cooper Kupp in Week 1. Cooper Kupp’s 13.60 in Week 15 would have beaten Pranav instead of losing by 4.26. That’s 2 wins Cooper Kupp would have added: Adi would be 7–8. Cooper Kupp is on Cody’s roster now."
+        "text": "Adi dropped Cooper Kupp in Week 1. Cooper Kupp’s 13.60 in Week 15 would have beaten Pranav instead of losing by 4.26. That’s 2 wins Cooper Kupp would have added: Adi would be 6–8 in the regular season. Cooper Kupp is on Cody’s roster now."
       },
       {
         "kind": "got away",
         "score": 6.5,
         "text": "Adi dropped Reggie Virgil in Week 12. Reggie Virgil’s 16.40 in Week 15 would have beaten Pranav instead of losing by 4.26. Reggie Virgil is on Jit’s roster now."
-      },
-      {
-        "kind": "swap",
-        "score": 6,
-        "text": "Starting Ja'Kobi Lane over Brenton Strange in the 2 weeks Adi had both would have made Adi 7–8, not 5–10."
       },
       {
         "kind": "trade",
@@ -868,24 +863,24 @@
         "text": "Adi took Drake London 21st in the startup draft: 168.7 points this season. 4 picks later, Kartik took Joe Burrow: 312.4."
       },
       {
-        "kind": "perfect",
+        "kind": "multiverse",
         "score": 4.5,
-        "text": "With the best possible lineup every week, Adi would be 10–5, not 5–10. 262.4 points have sat on the bench."
+        "text": "Adi is 5–9. With Cody’s schedule, Adi would be 9–5."
       },
       {
         "kind": "multiverse",
         "score": 4.5,
-        "text": "Adi is 5–10. With Cody’s schedule, Adi would be 9–6."
-      },
-      {
-        "kind": "multiverse",
-        "score": 4.5,
-        "text": "With Jag’s schedule, Adi would be 1–14, not 5–10."
+        "text": "With Jag’s schedule, Adi would be 1–13, not 5–9."
       },
       {
         "kind": "units",
         "score": 4.5,
         "text": "Adi lost Week 15 by 4.26. 43 more rushing yards, or 107 passing yards, would have flipped it."
+      },
+      {
+        "kind": "perfect",
+        "score": 4,
+        "text": "With the best possible lineup every week, Adi would be 9–5, not 5–9. 248.4 points have sat on the bench."
       },
       {
         "kind": "heartbreak",
@@ -900,7 +895,7 @@
       {
         "kind": "star",
         "score": 3,
-        "text": "Take away Trevor Lawrence and Adi is 4–11, not 5–10. Trevor Lawrence has scored 12% of the team’s points."
+        "text": "Take away Trevor Lawrence and Adi is 4–10, not 5–9. Trevor Lawrence has scored 13% of the team’s points."
       },
       {
         "kind": "trade",
@@ -932,22 +927,22 @@
       {
         "kind": "projected",
         "score": 6.5,
-        "text": "If every game had gone to Sleeper’s projections, Jit would be 2–13. Jit is 10–5."
+        "text": "If every game had gone to Sleeper’s projections, Jit would be 1–13. Jit is 9–5."
       },
       {
         "kind": "multiverse",
-        "score": 5.5,
-        "text": "With Mateo’s schedule, Jit would be 4–11, not 10–5."
+        "score": 5,
+        "text": "With Mateo’s schedule, Jit would be 4–10, not 9–5."
       },
       {
         "kind": "swap",
         "score": 4,
-        "text": "Starting Blake Corum over Kalif Raymond in the 2 weeks Jit had both would have made Jit 11–4, not 10–5."
+        "text": "Starting Blake Corum over Kalif Raymond in the 2 weeks Jit had both would have made Jit 10–4, not 9–5."
       },
       {
         "kind": "star",
         "score": 4,
-        "text": "Take away Dak Prescott and Jit is 8–7, not 10–5. Dak Prescott has scored 14% of the team’s points."
+        "text": "Take away Dak Prescott and Jit is 7–7, not 9–5. Dak Prescott has scored 15% of the team’s points."
       },
       {
         "kind": "got away",
@@ -962,7 +957,7 @@
       {
         "kind": "perfect",
         "score": 3.5,
-        "text": "With the best possible lineup every week, Jit would be 13–2, not 10–5. 408.0 points have sat on the bench."
+        "text": "With the best possible lineup every week, Jit would be 12–2, not 9–5. 351.4 points have sat on the bench."
       },
       {
         "kind": "heartbreak",
@@ -1069,11 +1064,6 @@
         "text": "Sleeper had Kartik beating Arjun by 24.6 in Week 15. Kartik lost by 7.74."
       },
       {
-        "kind": "multiverse",
-        "score": 5.5,
-        "text": "Kartik is 6–9. With Andrew’s schedule, Kartik would be 12–3."
-      },
-      {
         "kind": "draft",
         "score": 5.1,
         "text": "Kartik took Bryce Young with the 165th pick. Bryce Young has outscored 7 of the 10 first-rounders."
@@ -1084,9 +1074,14 @@
         "text": "Lost Week 15 to Arjun by 7.74 with Braelon Allen’s 19.10 on the bench. Drake London started and scored 0.00."
       },
       {
+        "kind": "multiverse",
+        "score": 5,
+        "text": "Kartik is 6–8. With Andrew’s schedule, Kartik would be 11–3."
+      },
+      {
         "kind": "cursed",
         "score": 4.5,
-        "text": "4 of Kartik’s 9 losses came on the opponent’s best day of the season."
+        "text": "4 of Kartik’s 8 losses came on the opponent’s best day of the season."
       },
       {
         "kind": "units",
@@ -1096,17 +1091,12 @@
       {
         "kind": "swap",
         "score": 4,
-        "text": "Starting Chig Okonkwo over Cade Otton in the 3 weeks Kartik had both would have made Kartik 7–8, not 6–9."
+        "text": "Starting Chig Okonkwo over Cade Otton in the 3 weeks Kartik had both would have made Kartik 7–7, not 6–8."
       },
       {
-        "kind": "perfect",
+        "kind": "star",
         "score": 4,
-        "text": "With the best possible lineup every week, Kartik would be 10–5, not 6–9. 327.2 points have sat on the bench."
-      },
-      {
-        "kind": "projected",
-        "score": 4,
-        "text": "Kartik would be 9–6 if every game had gone to Sleeper’s projections. Kartik is 6–9, with 6 losses as the favorite."
+        "text": "Take away Joe Burrow and Kartik is 4–10, not 6–8. Joe Burrow has scored 15% of the team’s points."
       },
       {
         "kind": "got away",
@@ -1119,14 +1109,19 @@
         "text": "Sleeper has projected Rashee Rice for 100.8 points on Kartik’s roster. Rashee Rice has delivered 57.0."
       },
       {
+        "kind": "perfect",
+        "score": 3.5,
+        "text": "With the best possible lineup every week, Kartik would be 9–5, not 6–8. 276.1 points have sat on the bench."
+      },
+      {
+        "kind": "projected",
+        "score": 3.5,
+        "text": "Kartik would be 8–6 if every game had gone to Sleeper’s projections. Kartik is 6–8, with 5 losses as the favorite."
+      },
+      {
         "kind": "projection",
         "score": 3.49,
         "text": "Kyle Monangai has scored 109.4 for Kartik, 52% more than Sleeper projected."
-      },
-      {
-        "kind": "star",
-        "score": 3,
-        "text": "Take away Joe Burrow and Kartik is 5–10, not 6–9. Joe Burrow has scored 15% of the team’s points."
       },
       {
         "kind": "heartbreak",
@@ -1163,12 +1158,12 @@
       {
         "kind": "swap",
         "score": 5,
-        "text": "Starting Alvin Kamara over Mark Andrews in the 4 weeks Mateo had both would have made Mateo 11–4, not 9–6."
+        "text": "Starting Alvin Kamara over Mark Andrews in the 4 weeks Mateo had both would have made Mateo 10–4, not 8–6."
       },
       {
         "kind": "lore",
         "score": 5,
-        "text": "Even The Schedule can’t beat every schedule: with Kartik’s, it would be 4–11, not 9–6."
+        "text": "Even The Schedule can’t beat every schedule: with Kartik’s, it would be 3–11, not 8–6."
       },
       {
         "kind": "draft",
@@ -1183,12 +1178,7 @@
       {
         "kind": "perfect",
         "score": 4,
-        "text": "With the best possible lineup every week, Mateo would be 13–2, not 9–6. 278.0 points have sat on the bench."
-      },
-      {
-        "kind": "star",
-        "score": 4,
-        "text": "Take away Chuba Hubbard and Mateo is 7–8, not 9–6. Chuba Hubbard has scored 15% of the team’s points."
+        "text": "With the best possible lineup every week, Mateo would be 12–2, not 8–6. 262.9 points have sat on the bench."
       },
       {
         "kind": "got away",
@@ -1204,6 +1194,11 @@
         "kind": "projection",
         "score": 3.37,
         "text": "Sleeper has projected Mark Andrews for 123.7 points on Mateo’s roster. Mark Andrews has delivered 89.5."
+      },
+      {
+        "kind": "star",
+        "score": 3,
+        "text": "Take away Chuba Hubbard and Mateo is 7–7, not 8–6. Chuba Hubbard has scored 15% of the team’s points."
       },
       {
         "kind": "heartbreak",
@@ -1233,19 +1228,19 @@
     ],
     "8": [
       {
-        "kind": "star",
-        "score": 6,
-        "text": "Take away James Cook III and Pranav is 2–13, not 6–9. James Cook III has scored 12% of the team’s points."
-      },
-      {
         "kind": "draft",
         "score": 5.9,
         "text": "Pranav took Kirk Cousins with the 242nd pick. Kirk Cousins has outscored 7 of the 10 first-rounders."
       },
       {
+        "kind": "star",
+        "score": 5,
+        "text": "Take away James Cook III and Pranav is 2–12, not 5–9. James Cook III has scored 13% of the team’s points."
+      },
+      {
         "kind": "multiverse",
         "score": 5,
-        "text": "Pranav is 6–9. With Arjun’s schedule, Pranav would be 11–4."
+        "text": "Pranav is 5–9. With Arjun’s schedule, Pranav would be 10–4."
       },
       {
         "kind": "units",
@@ -1255,7 +1250,7 @@
       {
         "kind": "swap",
         "score": 4,
-        "text": "Starting KC Concepcion Jr. over Caleb Williams in the 2 weeks Pranav had both would have made Pranav 7–8, not 6–9, even though KC Concepcion Jr. scored 12.5 fewer points."
+        "text": "Starting KC Concepcion Jr. over Caleb Williams in the 2 weeks Pranav had both would have made Pranav 6–8, not 5–9, even though KC Concepcion Jr. scored 12.5 fewer points."
       },
       {
         "kind": "ghost",
@@ -1280,7 +1275,7 @@
       {
         "kind": "perfect",
         "score": 3.5,
-        "text": "With the best possible lineup every week, Pranav would be 9–6, not 6–9. 350.5 points have sat on the bench."
+        "text": "With the best possible lineup every week, Pranav would be 8–6, not 5–9. 347.4 points have sat on the bench."
       },
       {
         "kind": "projection",
@@ -1307,7 +1302,7 @@
       {
         "kind": "swap",
         "score": 6,
-        "text": "Starting Devaughn Vele over Quentin Johnston in the 6 weeks Arjun had both would have made Arjun 9–6, not 6–9."
+        "text": "Starting Devaughn Vele over Quentin Johnston in the 6 weeks Arjun had both would have made Arjun 8–6, not 5–9."
       },
       {
         "kind": "projected",
@@ -1315,14 +1310,9 @@
         "text": "Sleeper had Arjun losing Week 15 by 24.6. Arjun won by 7.74."
       },
       {
-        "kind": "star",
-        "score": 5,
-        "text": "Take away Josh Allen and Arjun is 3–12, not 6–9. Josh Allen has scored 18% of the team’s points."
-      },
-      {
         "kind": "got away",
         "score": 5,
-        "text": "Keeping Devontez Walker, dropped in Week 8, would have flipped 2 of Arjun’s losses: Arjun would be 8–7. Devontez Walker is still a free agent."
+        "text": "Keeping Devontez Walker, dropped in Week 8, would have flipped 2 of Arjun’s losses: Arjun would be 7–7. Devontez Walker is still a free agent."
       },
       {
         "kind": "draft",
@@ -1332,12 +1322,7 @@
       {
         "kind": "perfect",
         "score": 4.5,
-        "text": "With the best possible lineup every week, Arjun would be 11–4, not 6–9. 425.8 points have sat on the bench."
-      },
-      {
-        "kind": "projected",
-        "score": 4.5,
-        "text": "If every game had gone to Sleeper’s projections, Arjun would be 2–13. Arjun is 6–9."
+        "text": "With the best possible lineup every week, Arjun would be 10–4, not 5–9. 403.0 points have sat on the bench."
       },
       {
         "kind": "units",
@@ -1345,9 +1330,19 @@
         "text": "Arjun beat Kartik by 7.74 in Week 15: 78 rushing yards from a loss."
       },
       {
+        "kind": "star",
+        "score": 4,
+        "text": "Take away Josh Allen and Arjun is 3–11, not 5–9. Josh Allen has scored 17% of the team’s points."
+      },
+      {
         "kind": "multiverse",
         "score": 4,
-        "text": "With Pranav’s schedule, Arjun would be 3–12, not 6–9."
+        "text": "With Kartik’s schedule, Arjun would be 2–12, not 5–9."
+      },
+      {
+        "kind": "projected",
+        "score": 4,
+        "text": "If every game had gone to Sleeper’s projections, Arjun would be 2–12. Arjun is 5–9."
       },
       {
         "kind": "got away",

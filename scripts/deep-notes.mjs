@@ -27,6 +27,7 @@ export async function loadSeason(week, known = {}) {
   const owner = new Map(users.map(u => [u.user_id, u]));
   return {
     week,
+    playoffStart: league.settings.playoff_week_start,
     slots: league.roster_positions,
     scoring,
     teams: Object.fromEntries(rosters.map(r => [r.roster_id, teamName(owner.get(r.owner_id))])),
