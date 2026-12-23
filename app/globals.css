@@ -84,6 +84,36 @@ a { color: inherit; }
 .table .name small { font-size: 13.5px; }
 .table .line td { padding: 6px 0; text-align: center; font: 700 11px/1 var(--f-display); letter-spacing: .3em; text-transform: uppercase; color: var(--cream-2); }
 
+/* The four clubs below the Wall. Keep the score columns together on small phones. */
+#max-pf { scroll-margin-top: 28px; }
+.draft-board { width: 100%; max-width: 820px; margin: 22px auto 0; border-block: 3px solid var(--cream); border-collapse: collapse; font: 700 18px/1.2 var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: .04em; text-align: right; }
+.draft-board :is(td,th) { padding: 10px 12px; text-align: right; white-space: nowrap; }
+.draft-board thead th { border-bottom: 1px solid var(--cream); text-transform: uppercase; font: 700 13px/1.25 var(--f-display); letter-spacing: .16em; color: var(--cream-2); }
+.draft-board :is(td,th):first-child { width: 4em; text-align: center; }
+.draft-board th:nth-child(2) { text-align: left; }
+.draft-board tbody tr { border-bottom: 1px solid var(--hair); }
+.draft-board tbody th { font-size: 22px; text-transform: uppercase; white-space: normal; overflow-wrap: anywhere; }
+.draft-board small { display: block; color: var(--cream-2); font-size: 14px; }
+.draft-board .splits { display: none; }
+.draft-board td.split { color: var(--cream-2); }
+.draft-board .total, .draft-board .slot { font-size: 24px; font-weight: 800; }
+.draft-board .slot span { display: inline-block; padding: 4px 9px; }
+.draft-board thead, .draft-board .first-pick { background: var(--deep); }
+.draft-board .first-pick .slot span { background: var(--crimson, var(--cream)); color: var(--bone, var(--ground)); }
+.race .sub { text-wrap: balance; }
+.race .sub span { white-space: nowrap; }
+.race .draft-board + .sub { max-width: 68ch; margin: 14px auto 0; }
+@media (max-width: 639px) {
+  .draft-board :is(td,th) { padding: 9px 4px; }
+  .draft-board thead th { font-size: 12px; letter-spacing: .1em; }
+  .draft-board .slot span { padding: 3px 5px; }
+  .draft-board .total, .draft-board .slot, .draft-board tbody th { font-size: 20px; }
+  .draft-board td:last-child { font-size: 16px; }
+  .draft-board .split { display: none; }
+  .draft-board .splits { display: flex; gap: 2px 10px; flex-wrap: wrap; margin-top: 3px; }
+  .draft-board .splits span { white-space: nowrap; }
+}
+
 /* Dynasty power rankings: a two-column lineup card */
 .dynasty { list-style: none; margin: 22px 0 0; padding: 0; display: grid; column-gap: 56px; }
 .dynasty li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 16px; padding: 16px 0 17px; border-bottom: 1px solid var(--hair); }

@@ -47,6 +47,8 @@ export const feeds = {
   rosters: () => get<Roster[]>(`${SLEEPER}/league/${LEAGUE_ID}/rosters`),
   users: () => get<User[]>(`${SLEEPER}/league/${LEAGUE_ID}/users`),
   matchups: (week: number) => get<Matchup[]>(`${SLEEPER}/league/${LEAGUE_ID}/matchups/${week}`),
+  // The full catalog is only needed by the weekly draft calculation, never by a page request.
+  nflPlayers: () => get<Record<string, { fantasy_positions: string[] | null }>>(`${SLEEPER}/players/nfl`),
   tradedPicks: () => get<TradedPick[]>(`${SLEEPER}/league/${LEAGUE_ID}/traded_picks`),
   startupPicks: () => get<DraftPick[]>(`${SLEEPER}/draft/1392799571096109056/picks`),
   transactions: (week: number) => get<Transaction[]>(`${SLEEPER}/league/${LEAGUE_ID}/transactions/${week}`),

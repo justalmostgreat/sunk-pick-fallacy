@@ -82,6 +82,9 @@ omitting `meme:` removes it. The parser strips quoted email history and reports 
 - Playoff weeks never touch a record. From Sleeper's `playoff_week_start` on, the live table keeps the final seeds (`playoffs` in
   `lib/live.ts`) while each row still shows its live matchup, and every record in a scout's note or the Tuesday report, real or
   what-if, uses `regular()` in `lib/deep-notes.ts` and `lib/insights.ts`. Notes about one game do include playoff games.
+- Race for 1.01 (`#max-pf`): the Tuesday job and Wednesday retry refresh `draftOrder` for Weeks 15–17.
+  `node scripts/max-pf.mjs 15` refreshes just that saved board. It uses the four original non-playoff rosters
+  from Week 14 and rechecks all covered weeks for corrections. A missing score leaves the last complete board in place.
 - The Court (home page only, `.court` in `app/globals.css`): the throne under rank 1, the watchman under rank 10, the Wall at the
   playoff line, and `OFFICES` by dynasty rank in `components/program.tsx`. All follow the rank, never a manager. Back issues stay plain.
 - `lib/insights.ts` `WEIGHT`: how often each kind of scout's note comes up (the commissioner's ratings; 1 = full rate).

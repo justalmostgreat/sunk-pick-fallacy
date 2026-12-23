@@ -15,6 +15,12 @@ const saved = existsSync(new URL(`../lib/weeks/${week}.json`, import.meta.url));
 const run = script => execFileSync(process.execPath, [fileURLToPath(new URL(script, import.meta.url)), String(week)], { encoding: "utf8" }).trim();
 if (asked || !saved) console.log(run("./snapshot.mjs"));
 else console.log(`Week ${week} is already saved. Preparing its report in case notification needs a retry.`);
+// Recheck earlier scores on each playoff run, including the Wednesday retry. A partial feed
+// must not replace the last verified order or prevent the regular recap from going out.
+if (week >= 15 && week <= 17) {
+  try { console.log(run("./max-pf.mjs")); }
+  catch { console.warn("::warning::Playoff Max PF unavailable. Keeping the previous order until the next refresh."); }
+}
 const report = [
   `Week ${week} is final and saved. The scout's report: the league at a glance, then every game, most talked-about first, with the angles and receipts for your blurb.`,
   "",

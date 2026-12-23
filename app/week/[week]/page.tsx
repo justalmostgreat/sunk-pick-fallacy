@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Native document links avoid Vinext production router failures. */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BackIssues, Cover, DynastyList, Finals, Footer, Recap, StandingsTable, PLAYOFF_START, isPostseason } from "@/components/program";
+import { BackIssues, Cover, DraftOrder, DynastyList, Finals, Footer, Recap, StandingsTable, PLAYOFF_START, isPostseason } from "@/components/program";
 import { Price } from "@/components/price";
 import { scoutNotes } from "@/lib/insights";
 import { firstNames } from "@/lib/managers";
@@ -45,6 +45,8 @@ export default async function WeekPage(props: Props) {
         <p className="sub">{isPostseason(snap.week) ? "Final · wins, then points · top 6 made the playoffs" : "Wins, then points · top 6 make the playoffs"}</p>
         <StandingsTable snap={snap} href={href} />
       </section>
+
+      <DraftOrder snap={snap} />
 
       {snap.dynasty && <section aria-labelledby="dynasty" data-track-section="dynasty_rankings" data-track-week={snap.week}>
         <h2 className="shead" id="dynasty">Dynasty power rankings</h2>

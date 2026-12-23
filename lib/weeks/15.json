@@ -1447,5 +1447,43 @@
         "text": "Cody’s RBs have 332.3 points all season. Kartik’s have 852.8."
       }
     ]
-  }
+  },
+  "draftOrder": [
+    {
+      "rosterId": 8,
+      "ownerId": 8,
+      "weekly": [
+        155.82
+      ],
+      "total": 155.82,
+      "pick": 1
+    },
+    {
+      "rosterId": 3,
+      "ownerId": 3,
+      "weekly": [
+        162.38
+      ],
+      "total": 162.38,
+      "pick": 2
+    },
+    {
+      "rosterId": 9,
+      "ownerId": 9,
+      "weekly": [
+        165.52
+      ],
+      "total": 165.52,
+      "pick": 3
+    },
+    {
+      "rosterId": 6,
+      "ownerId": 6,
+      "weekly": [
+        186.06
+      ],
+      "total": 186.06,
+      "pick": 4
+    }
+  ]
 }

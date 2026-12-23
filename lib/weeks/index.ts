@@ -31,6 +31,7 @@ export type Snapshot = {
   finals: { matchup: number; winner: number; loser: number; winnerPoints: number; loserPoints: number }[];
   byes?: { rosterId: number; points: number }[]; // teams that scored without an opponent that week, in seed order
   standings: { rosterId: number; wins: number; losses: number; ties: number; pf: number; pa: number }[]; // regular season only
+  draftOrder?: { rosterId: number; ownerId: number; weekly: number[]; total: number; pick: number | null }[]; // weekly starts at Week 15, null pick awaits a draw
   dynasty: DynastyRow[] | null;
   mvp?: Record<string, { name: string; points: number }>; // each team's top-scoring starter that week
   recap: Recap | null;
