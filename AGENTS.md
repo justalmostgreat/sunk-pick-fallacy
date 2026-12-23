@@ -85,6 +85,8 @@ omitting `meme:` removes it. The parser strips quoted email history and reports 
 - Race for 1.01 (`#max-pf`): the Tuesday job and Wednesday retry refresh `draftOrder` for Weeks 15–17.
   `node scripts/max-pf.mjs 15` refreshes just that saved board. It uses the four original non-playoff rosters
   from Week 14 and rechecks all covered weeks for corrections. A missing score leaves the last complete board in place.
+  Each entry saves the optimal starting slots alongside the weekly score. The row opens the latest lineup and
+  a completed week’s score opens that week. The diamonds use the matchup’s original starters.
 - The Court (home page only, `.court` in `app/globals.css`): the throne under rank 1, the watchman under rank 10, the Wall at the
   playoff line, and `OFFICES` by dynasty rank in `components/program.tsx`. All follow the rank, never a manager. Back issues stay plain.
 - `lib/insights.ts` `WEIGHT`: how often each kind of scout's note comes up (the commissioner's ratings; 1 = full rate).

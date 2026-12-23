@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { DraftRow } from "@/components/draft-row";
 import { Ink } from "@/components/ink";
 import { AnalyticsSettingsButton } from "@/components/site-analytics";
 import type { DynastyRow } from "@/lib/dynasty";
@@ -159,16 +160,8 @@ export function DraftOrder({ snap }: { snap: Snapshot }) {
         {weeks.map(w => <th scope="col" key={w} className="split">Wk {w}</th>)}
         <th scope="col">Max PF</th><th scope="col">Gap</th>
       </tr></thead>
-      <tbody>{rows.map(r => <tr key={r.rosterId} className={r.pick === 1 ? "first-pick" : undefined}>
-        <td className="slot"><span>{r.pick === null ? "Tied" : `1.0${r.pick}`}</span></td>
-        <th scope="row">{coach(r.rosterId)}
-          {r.ownerId !== r.rosterId && <small>Pick to {coach(r.ownerId)}</small>}
-          {r.weekly.length > 1 && <small className="splits">{r.weekly.map((n, i) => <span key={weeks[i]}>W{weeks[i]} {pts(n)}</span>)}</small>}
-        </th>
-        {weeks.map((w, i) => <td className="split" key={w}>{r.weekly[i] == null ? <span aria-label="Pending">—</span> : pts(r.weekly[i])}</td>)}
-        <td className="total">{pts(r.total)}</td>
-        <td>{r.total === rows[0].total ? "—" : `+${pts(r.total - rows[0].total)}`}</td>
-      </tr>)}</tbody>
+      <tbody>{rows.map(r => <DraftRow key={r.rosterId} entry={r} weeks={weeks} coach={coach(r.rosterId)}
+        owner={r.ownerId === r.rosterId ? undefined : coach(r.ownerId)} gap={r.total - rows[0].total} />)}</tbody>
     </table>
     <p className="sub">Lowest Max PF in Weeks <span>15–17</span> picks first. Each week’s best legal lineup can include bench and taxi players.</p>
     {draw && <p className="sub">If Max PF and regular-season record are still tied after Week 17, the commissioner draws for those picks.</p>}

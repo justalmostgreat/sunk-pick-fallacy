@@ -94,7 +94,7 @@ a { color: inherit; }
 .draft-board tbody tr { border-bottom: 1px solid var(--hair); }
 .draft-board tbody th { font-size: 22px; text-transform: uppercase; white-space: normal; overflow-wrap: anywhere; }
 .draft-board small { display: block; color: var(--cream-2); font-size: 14px; }
-.draft-board .splits { display: none; }
+.draft-board .mobile-weeks { display: none; }
 .draft-board td.split { color: var(--cream-2); }
 .draft-board .total, .draft-board .slot { font-size: 24px; font-weight: 800; }
 .draft-board .slot span { display: inline-block; padding: 4px 9px; }
@@ -110,8 +110,42 @@ a { color: inherit; }
   .draft-board .total, .draft-board .slot, .draft-board tbody th { font-size: 20px; }
   .draft-board td:last-child { font-size: 16px; }
   .draft-board .split { display: none; }
-  .draft-board .splits { display: flex; gap: 2px 10px; flex-wrap: wrap; margin-top: 3px; }
-  .draft-board .splits span { white-space: nowrap; }
+  .draft-entry:has(+ .mobile-weeks) { border-bottom: none; }
+  .draft-board .mobile-weeks { display: table-row; }
+  .draft-board .mobile-weeks td:first-child { width: auto; padding: 0 0 6px; }
+  .mobile-weeks div { display: flex; gap: 4px; }
+  .mobile-weeks .week-score { flex: 1; font-size: 14px; background: var(--deep); }
+}
+
+/* A coach's line opens the score sheet. Completed weeks can also be picked individually. */
+.draft-entry { position: relative; }
+.draft-entry button, .mobile-weeks button { color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+.lineup-toggle { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.lineup-toggle::after { content: ""; position: absolute; inset: 0; }
+.lineup-toggle svg { flex: none; color: var(--cream-2); }
+.lineup-toggle[aria-expanded="true"] svg { transform: rotate(180deg); color: var(--cream); }
+.draft-entry:is(:hover, :focus-within, :has(.lineup-toggle[aria-expanded="true"])) { background: var(--deep); }
+.draft-board .week-score { position: relative; min-height: 32px; text-decoration: underline dotted; text-underline-offset: 4px; }
+.draft-board .week-score:is(:hover, [aria-expanded="true"]) { color: var(--cream); text-decoration-style: solid; }
+.draft-board .lineup-row td:first-child { width: auto; padding: 0 0 12px; white-space: normal; text-align: left; }
+.max-lineup { padding: 12px clamp(10px, 4vw, 36px); background: var(--deep); border-block: 1px solid var(--cream-2); }
+.max-lineup > * { max-width: 560px; margin-inline: auto; }
+.lineup-title, .lineup-key { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 10px; font: 700 14px/1.3 var(--f-display); letter-spacing: .09em; text-transform: uppercase; }
+.lineup-title { font-size: 18px; padding-bottom: 8px; border-bottom: 3px double var(--cream-2); }
+.lineup-title strong { font-size: 23px; letter-spacing: .04em; }
+.max-lineup li { display: grid; grid-template-columns: 66px 1fr auto; gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--hair); font: 400 15px/1.35 var(--f-text); letter-spacing: 0; }
+.lineup-slot, .max-lineup b { font: 700 17px/1.2 var(--f-display); letter-spacing: .05em; }
+.lineup-slot span { font-size: 13px; color: var(--cream-2); }
+.lineup-key { padding-top: 10px; color: var(--cream-2); }
+.reserve-mark { display: inline-block; vertical-align: middle; width: 8px; height: 8px; margin: 0 3px 2px 7px; border: 1px solid var(--cream); background: var(--crimson, var(--cream)); transform: rotate(45deg); }
+.lineup-key .reserve-mark { margin-left: 2px; }
+@media (max-width: 639px) {
+  .lineup-toggle { gap: 3px; }
+  .draft-board .mobile-weeks .week-score[aria-expanded="true"] { background: var(--cream); color: var(--ground); text-decoration: none; }
+  .lineup-title { font-size: 16px; letter-spacing: .06em; }
+  .lineup-key { font-size: 13px; letter-spacing: .045em; }
+  .max-lineup li { grid-template-columns: 50px 1fr auto; font-size: 14px; gap: 4px; }
+  .lineup-slot { font-size: 15px; }
 }
 
 /* Dynasty power rankings: a two-column lineup card */

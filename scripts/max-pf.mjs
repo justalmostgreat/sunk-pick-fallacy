@@ -7,26 +7,37 @@ import regular from "../lib/weeks/14.json" with { type: "json" };
 
 // One bit per starting slot. Descending masks keep a player from being used twice, even
 // with dual eligibility. Only a completely filled lineup can win. All math is in hundredths.
-export function bestLineupCents(side, slots, players) {
+export function bestLineup(side, slots, players) {
   if (!side?.players?.length || !side.players_points || !slots.length || slots.length > 11 || slots.some(s => !ELIGIBLE[s])) {
     throw new Error("Incomplete matchup or unsupported starting slots");
   }
   const full = (1 << slots.length) - 1;
   const best = Array(full + 1).fill(-Infinity);
+  const lineups = Array(full + 1);
   best[0] = 0;
+  lineups[0] = [];
   // The historical player list includes bench and taxi. Sleeper has already applied TE premium.
-  for (const id of new Set(side.players)) {
+  // Lower scores first so that, for interchangeable slots, the higher scorer gets the narrower slot.
+  const pool = [...new Set(side.players)].sort((a, b) => side.players_points[a] - side.players_points[b]);
+  for (const id of pool) {
     const points = side.players_points[id], positions = players[id]?.fantasy_positions;
     if (!Number.isFinite(points) || !positions?.length) throw new Error(`Missing points or position for player ${id}`);
     const cents = Math.round(points * 100);
-    const eligible = slots.map((slot, i) => positions.some(pos => ELIGIBLE[slot].includes(pos)) ? 1 << i : 0).filter(Boolean);
+    const eligible = slots.flatMap((slot, i) => positions.some(pos => ELIGIBLE[slot].includes(pos)) ? [i] : []);
     for (let mask = full - 1; mask >= 0; mask--) {
       if (best[mask] === -Infinity) continue;
-      for (const bit of eligible) if (!(mask & bit)) best[mask | bit] = Math.max(best[mask | bit], best[mask] + cents);
+      for (const i of eligible) {
+        const next = mask | (1 << i);
+        if (next === mask || best[mask] + cents <= best[next]) continue;
+        best[next] = best[mask] + cents;
+        // Copy the assignment now. This mask can later be improved by a different player.
+        lineups[next] = lineups[mask].slice();
+        lineups[next][i] = id;
+      }
     }
   }
   if (!Number.isFinite(best[full])) throw new Error(`No complete lineup for roster ${side.roster_id}`);
-  return best[full];
+  return { cents: best[full], ids: lineups[full] };
 }
 
 export function draftOrder({ standings, league, through, matchups, players, traded }) {
@@ -38,20 +49,29 @@ export function draftOrder({ standings, league, through, matchups, players, trad
   const firsts = traded.filter(p => p.season === String(Number(league.season) + 1) && p.round === 1);
   const rows = teams.map(({ rosterId, wins, ties }) => {
     const weekly = [];
+    let total = 0;
     // A missing opponent (including after the consolation bracket ends) does not exempt a roster.
     for (let w = start; w <= through; w++) {
       const side = matchups[w]?.find(m => m.roster_id === rosterId);
-      const score = bestLineupCents(side, slots, players);
+      const { cents, ids } = bestLineup(side, slots, players);
       if (!Object.values(side.players_points).some(n => n !== 0)) throw new Error(`Unscored roster ${rosterId} in Week ${w}`);
-      weekly.push(score);
+      const lineup = slots.map((slot, i) => {
+        const id = ids[i], player = players[id];
+        const name = player.full_name || [player.first_name, player.last_name].filter(Boolean).join(" ");
+        if (!name) throw new Error(`Missing player name for ${id}`);
+        const position = player.fantasy_positions.find(p => ELIGIBLE[slot].includes(p));
+        return { slot, id, name, position, points: side.players_points[id], started: side.starters.includes(id) };
+      });
+      total += cents;
+      weekly.push({ week: w, points: cents / 100, actual: side.points, lineup });
     }
     const ownerId = firsts.find(p => p.roster_id === rosterId)?.owner_id ?? rosterId;
-    return { rosterId, ownerId, weekly, total: weekly.reduce((a, b) => a + b, 0), record: 2 * wins + ties };
+    return { rosterId, ownerId, weekly, total, record: 2 * wins + ties };
   });
   const compare = (a, b) => a.total - b.total || a.record - b.record;
   rows.sort(compare);
   return rows.map((r, i) => ({
-    rosterId: r.rosterId, ownerId: r.ownerId, weekly: r.weekly.map(n => n / 100), total: r.total / 100,
+    rosterId: r.rosterId, ownerId: r.ownerId, weekly: r.weekly, total: r.total / 100,
     // The commissioner draws when both Max PF and record tie. Never invent a winner.
     pick: rows.some(other => other !== r && compare(r, other) === 0) ? null : i + 1,
   }));

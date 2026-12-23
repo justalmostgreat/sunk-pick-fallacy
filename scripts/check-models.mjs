@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { gameClock, kickoffStandings, liveStandings, score } from "../lib/live.ts";
 import { dynastyRankings } from "../lib/dynasty.ts";
-import { deepNotes, weekReport } from "../lib/deep-notes.ts";
-import { bestLineupCents, draftOrder } from "./max-pf.mjs";
+import { deepNotes, ELIGIBLE, weekReport } from "../lib/deep-notes.ts";
+import { bestLineup, draftOrder } from "./max-pf.mjs";
 import { regularSeasonTable, weekResults } from "../lib/finals.ts";
 import { noteCandidates, scoutNotes } from "../lib/insights.ts";
 import { cleanReply, parseBlurb, splitHook } from "../lib/blurb.ts";
@@ -254,7 +254,7 @@ assert.deepEqual(regularSeasonTable(regular, [1, 2, 3], 3), seeds);
 assert.deepEqual(regularSeasonTable([...regular, playoff], [1, 2, 3], 3), seeds);
 // Max PF uses historical rosters, independent of starters, opponents or consolation wins.
 const positions = ["QB", "RB", "RB", "WR", "WR", "WR", "TE", "TE", "RB", "WR", "QB", "QB"];
-const catalog = Object.fromEntries(positions.map((pos, i) => [`p${i}`, { fantasy_positions: [pos] }]));
+const catalog = Object.fromEntries(positions.map((pos, i) => [`p${i}`, { full_name: `Player ${i}`, fantasy_positions: [pos] }]));
 const line = (id, taxiPoints) => ({
   roster_id: id, matchup_id: null, points: 110, starters: Object.keys(catalog).slice(0, 11),
   players: Object.keys(catalog), players_points: Object.fromEntries(Object.keys(catalog).map((p, i) => [p, i === 11 ? taxiPoints : 10])),
@@ -262,13 +262,13 @@ const line = (id, taxiPoints) => ({
 const slots = ["QB", "RB", "RB", "WR", "WR", "WR", "TE", "FLEX", "FLEX", "FLEX", "SUPER_FLEX"];
 const extra = line(8, 20.01);
 extra.players_points.p10 = 15;
-assert.equal(bestLineupCents(extra, slots, catalog), 12501); // two of the three QBs, never a QB in FLEX
-assert.equal(bestLineupCents({ players: ["a", "b", "c"], players_points: { a: 30, b: 20, c: -1 } }, ["RB", "WR"], {
+assert.equal(bestLineup(extra, slots, catalog).cents, 12501); // two of the three QBs, never a QB in FLEX
+assert.deepEqual(bestLineup({ players: ["a", "b", "c"], players_points: { a: 30, b: 20, c: -1 } }, ["RB", "WR"], {
   a: { fantasy_positions: ["RB", "WR"] }, b: { fantasy_positions: ["RB"] }, c: { fantasy_positions: ["WR"] },
-}), 5000); // assign a to WR, not the first eligible slot
-assert.throws(() => bestLineupCents({ ...extra, players: ["p1", "p1"] }, ["RB", "RB"], catalog), /complete lineup/);
-assert.throws(() => bestLineupCents({ ...extra, players_points: {} }, slots, catalog), /Missing points/);
-assert.throws(() => bestLineupCents(extra, slots, {}), /position/);
+}), { cents: 5000, ids: ["b", "a"] }); // assign a to WR, not the first eligible slot
+assert.throws(() => bestLineup({ ...extra, players: ["p1", "p1"] }, ["RB", "RB"], catalog), /complete lineup/);
+assert.throws(() => bestLineup({ ...extra, players_points: {} }, slots, catalog), /Missing points/);
+assert.throws(() => bestLineup(extra, slots, {}), /position/);
 
 const orderInput = {
   standings: [10, 5, 4, 7, 1, 2, 6, 8, 3, 9].map(rosterId => ({ rosterId, wins: rosterId === 6 ? 6 : 5, ties: 0 })),
@@ -285,7 +285,11 @@ assert.deepEqual(opening.map(r => [r.pick, r.rosterId, r.ownerId, r.total]), [
 ]); // worse regular-season record wins equal points, and the pick still belongs to the buyer
 const closing = draftOrder({ ...orderInput, through: 17 });
 assert.deepEqual(closing.map(r => [r.pick, r.total]), [[null, 332.01], [null, 332.01], [3, 333], [4, 334]]);
-assert.deepEqual(closing.find(r => r.rosterId === 8).weekly, [110, 112.01, 110]);
+const history = closing.find(r => r.rosterId === 8).weekly;
+assert.deepEqual(history.map(w => [w.week, w.points]), [[15, 110], [16, 112.01], [17, 110]]);
+assert.deepEqual(history[1].lineup.filter(p => !p.started).map(p => [p.name, p.points]), [["Player 11", 12.01]]);
+assert.equal(history[1].actual, 110);
+assert.ok(!history[0].lineup.some(p => p.id === "p11"));
 assert.throws(() => draftOrder({ ...orderInput, through: 18 }), /playoff weeks/);
 assert.throws(() => draftOrder({ ...orderInput, through: 16, matchups: { ...orderInput.matchups, 16: [line(8, 0)] } }), /Incomplete/);
 const unscored = line(3, 0);
@@ -297,6 +301,16 @@ assert.equal(draftOrder({ ...orderInput, through: 17 })[0].rosterId, 3);
 // Every frozen week: numbered games only, each team in one game or on a bye, stories on games that happened, and no playoff results in the table.
 const frozen = readdirSync(new URL("../lib/weeks/", import.meta.url)).filter(f => /^\d+\.json$/.test(f))
   .map(f => JSON.parse(readFileSync(new URL(`../lib/weeks/${f}`, import.meta.url), "utf8"))).sort((x, y) => x.week - y.week);
+// Every displayed lineup must account for its full weekly score, once per player and slot.
+for (const row of [...closing, ...frozen.flatMap(w => w.draftOrder ?? [])]) {
+  assert.equal(row.weekly.reduce((sum, w) => sum + Math.round(w.points * 100), 0), Math.round(row.total * 100));
+  for (const w of row.weekly) {
+    assert.deepEqual(w.lineup.map(p => p.slot), slots);
+    assert.equal(new Set(w.lineup.map(p => p.id)).size, slots.length);
+    assert.ok(w.lineup.every(p => p.name && ELIGIBLE[p.slot].includes(p.position)));
+    assert.equal(w.lineup.reduce((sum, p) => sum + Math.round(p.points * 100), 0), Math.round(w.points * 100));
+  }
+}
 for (const w of frozen) {
   assert.ok(w.finals.every(f => Number.isInteger(f.matchup)), `Week ${w.week}: a final without a matchup`);
   const ids = [...w.finals.flatMap(f => [f.winner, f.loser]), ...(w.byes ?? []).map(b => b.rosterId)];
