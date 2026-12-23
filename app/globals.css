@@ -69,8 +69,6 @@ a { color: inherit; }
 /* Live standings */
 .live { list-style: none; margin: 22px 0 0; padding: 0; border-top: 3px solid var(--cream); }
 .live li { position: relative; display: grid; grid-template-columns: 56px 44px minmax(0, 1fr) 150px minmax(0, 1.2fr); align-items: center; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
-.live li.cut { border-bottom: 1px dashed var(--cream); }
-.live li.cut::after { content: "★ Playoff line ★"; position: absolute; left: 50%; bottom: 0; translate: -50% 50%; padding: 0 10px; background: var(--ground); font: 700 11px/1 var(--f-display); letter-spacing: .3em; text-transform: uppercase; color: var(--cream-2); }
 .rec, .wk { margin: 0; font: 700 14px/1.35 var(--f-display); letter-spacing: .08em; text-transform: uppercase; color: var(--cream-2); font-variant-numeric: tabular-nums; }
 .rec b { display: block; font: 800 24px/1 var(--f-display); letter-spacing: .04em; color: var(--cream); }
 .rec .to { font-weight: 400; color: var(--cream-2); }
@@ -111,6 +109,9 @@ a { color: inherit; }
 .box > span { padding-bottom: 12px; font: 700 12px/1 var(--f-display); letter-spacing: .24em; text-transform: uppercase; color: var(--cream-2); }
 .card h3 { margin: 20px 0 12px; text-align: center; text-wrap: balance; font: 800 38px/1 var(--f-display); letter-spacing: .03em; text-transform: uppercase; }
 .card .body { max-width: 62ch; margin: 0 auto; }
+.card .body p { white-space: pre-line; }
+.card .body p + p { margin-top: .9em; }
+.card.league-note h3 { margin-top: 4px; } /* no score box above it */
 .receipts { list-style: none; max-width: 62ch; margin: 16px auto 0; padding: 12px 0 0; border-top: 1px solid var(--hair); font: 700 14px/1.3 var(--f-display); letter-spacing: .08em; text-transform: uppercase; }
 .receipts li { display: flex; align-items: baseline; gap: 8px; padding: 4px 0; }
 .receipts i { flex: 1; min-width: 12px; border-bottom: 1px dotted var(--cream-2); }
@@ -128,10 +129,24 @@ a { color: inherit; }
 .finals li { display: grid; gap: 2px; padding: 11px 0; border-bottom: 1px solid var(--hair); font: 700 17px/1.25 var(--f-display); letter-spacing: .06em; text-transform: uppercase; scroll-margin-top: 24px; }
 .finals span { display: flex; justify-content: space-between; gap: 12px; }
 .finals .l { color: var(--cream-2); }
+.byes { margin: 26px 0 0; font: 700 12px/1.2 var(--f-display); letter-spacing: .24em; text-transform: uppercase; color: var(--cream-2); }
+.byes + .finals { margin-top: 4px; }
 .issues a { display: grid; gap: 2px; padding: 11px 0; border-bottom: 1px solid var(--hair); }
 .issues a b { font: 800 22px/1.1 var(--f-display); letter-spacing: .05em; text-transform: uppercase; }
 .issues a span { font: italic 400 15px/1.4 var(--f-text); color: var(--cream-2); }
 .issues a:hover b, .issues a[aria-current] b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* The Court (home page only): bone-on-black ornaments and one crimson accent over the same green and cream. */
+.court { --night: #14110F; --bone: #E6DCC8; --crimson: #A32C2C; --tip: 14px; } /* --night is the ornaments' own background */
+.court .orn::after { background: var(--crimson); }
+.court .shead::before { clip-path: polygon(0 50%, var(--tip) 0, 100% 0, 100% 100%, var(--tip) 100%); } /* the rules taper like blades */
+.court .shead::after { clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); }
+.mark { display: block; box-sizing: content-box; width: 24px; height: 24px; margin: 9px auto 0; padding: 4px; background: var(--night); border: 1px solid var(--crimson); }
+.live .wall { display: block; padding: 14px 12px 13px; background: var(--night); border-block: 1px solid var(--crimson); text-align: center; }
+.wall img { display: block; width: min(720px, 100%); height: auto; margin: 0 auto; }
+.wall span { display: block; margin-top: 6px; font: 800 15px/1.2 var(--f-display); letter-spacing: .3em; text-indent: .3em; text-transform: uppercase; color: var(--bone); }
+.office { display: flex; align-items: center; gap: 9px; margin: 3px 0 0; font: italic 400 15px/1.35 var(--f-text); color: var(--cream); }
+.office::before { content: ""; flex: none; width: 7px; height: 7px; margin-left: 2px; background: var(--crimson); border: 1px solid var(--cream-2); rotate: 45deg; }
 
 .foot { margin-top: 64px; text-align: center; font: 700 12px/1.6 var(--f-display); letter-spacing: .16em; text-transform: uppercase; color: var(--cream-2); }
 .foot p { max-width: 760px; margin: 10px auto 0; }
@@ -183,6 +198,7 @@ a { color: inherit; }
   .issue b { font-size: 22px; }
   .shead { font-size: 24px; gap: 12px; letter-spacing: .1em; }
   .shead.small { font-size: 19px; }
+  .court { --tip: 7px; }
   .n { font-size: 42px; }
   .live li { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 2px 12px; }
   .dynasty li { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }

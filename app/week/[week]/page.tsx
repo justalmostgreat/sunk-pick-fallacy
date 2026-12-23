@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Native document links avoid Vinext production router failures. */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BackIssues, Cover, DynastyList, Finals, Footer, Recap, StandingsTable } from "@/components/program";
+import { BackIssues, Cover, DynastyList, Finals, Footer, Recap, StandingsTable, isPostseason } from "@/components/program";
 import { Price } from "@/components/price";
 import { scoutNotes } from "@/lib/insights";
 import { firstNames } from "@/lib/managers";
@@ -41,8 +41,8 @@ export default async function WeekPage(props: Props) {
 
     <main>
       <section aria-labelledby="standings" data-track-section="standings" data-track-week={snap.week}>
-        <h2 className="shead" id="standings">Standings after Week {snap.week}</h2>
-        <p className="sub">Wins, then points · top 6 make the playoffs</p>
+        <h2 className="shead" id="standings">{isPostseason(snap.week) ? "Regular-season standings" : `Standings after Week ${snap.week}`}</h2>
+        <p className="sub">{isPostseason(snap.week) ? "Final · wins, then points · top 6 made the playoffs" : "Wins, then points · top 6 make the playoffs"}</p>
         <StandingsTable snap={snap} href={href} />
       </section>
 

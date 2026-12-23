@@ -46,13 +46,6 @@
   },
   "finals": [
     {
-      "matchup": null,
-      "winner": 5,
-      "loser": 10,
-      "winnerPoints": 108.78,
-      "loserPoints": 108.66
-    },
-    {
       "matchup": 1,
       "winner": 7,
       "loser": 1,
@@ -81,86 +74,96 @@
       "loserPoints": 148.44
     }
   ],
-  "standings": [
+  "byes": [
+    {
+      "rosterId": 10,
+      "points": 108.66
+    },
     {
       "rosterId": 5,
-      "wins": 10,
-      "losses": 5,
-      "ties": 0,
-      "pf": 2014.22,
-      "pa": 1933.28
-    },
-    {
-      "rosterId": 4,
-      "wins": 10,
-      "losses": 5,
-      "ties": 0,
-      "pf": 1993.7,
-      "pa": 1928.86
-    },
-    {
-      "rosterId": 7,
-      "wins": 9,
-      "losses": 6,
-      "ties": 0,
-      "pf": 2118.28,
-      "pa": 1966.14
-    },
+      "points": 108.78
+    }
+  ],
+  "standings": [
     {
       "rosterId": 10,
       "wins": 9,
+      "losses": 5,
+      "ties": 0,
+      "pf": 1947.96,
+      "pa": 1779.7
+    },
+    {
+      "rosterId": 5,
+      "wins": 9,
+      "losses": 5,
+      "ties": 0,
+      "pf": 1905.44,
+      "pa": 1824.62
+    },
+    {
+      "rosterId": 4,
+      "wins": 9,
+      "losses": 5,
+      "ties": 0,
+      "pf": 1865.58,
+      "pa": 1818.16
+    },
+    {
+      "rosterId": 7,
+      "wins": 8,
       "losses": 6,
       "ties": 0,
-      "pf": 2056.62,
-      "pa": 1888.48
+      "pf": 1940.7,
+      "pa": 1798.04
     },
     {
       "rosterId": 1,
       "wins": 7,
-      "losses": 8,
+      "losses": 7,
       "ties": 0,
-      "pf": 2225.02,
-      "pa": 2147.42
+      "pf": 2056.92,
+      "pa": 1969.84
     },
     {
       "rosterId": 2,
       "wins": 7,
-      "losses": 8,
+      "losses": 7,
       "ties": 0,
-      "pf": 1966.56,
-      "pa": 1911.76
+      "pf": 1855.86,
+      "pa": 1783.64
     },
     {
       "rosterId": 6,
       "wins": 6,
-      "losses": 9,
+      "losses": 8,
       "ties": 0,
-      "pf": 2128.42,
-      "pa": 2238.18
+      "pf": 1993.44,
+      "pa": 2095.46
     },
     {
       "rosterId": 8,
-      "wins": 6,
+      "wins": 5,
       "losses": 9,
       "ties": 0,
-      "pf": 2054.54,
-      "pa": 2202.96
-    },
-    {
-      "rosterId": 9,
-      "wins": 6,
-      "losses": 9,
-      "ties": 0,
-      "pf": 1857.34,
-      "pa": 2021.98
+      "pf": 1901.84,
+      "pa": 2054.52
     },
     {
       "rosterId": 3,
       "wins": 5,
-      "losses": 10,
+      "losses": 9,
       "ties": 0,
-      "pf": 1894.36,
-      "pa": 2070
+      "pf": 1745.92,
+      "pa": 1917.3
+    },
+    {
+      "rosterId": 9,
+      "wins": 5,
+      "losses": 9,
+      "ties": 0,
+      "pf": 1714.62,
+      "pa": 1887
     }
   ],
   "dynasty": [
@@ -618,67 +621,60 @@
     }
   },
   "recap": {
-    "headline": "Week 15 recap",
+    "headline": "WEEK 15 RECAP 🚨 WRESTLEMANIA XV. The Schedule gets his revenge, Andrew cuts the GOAT, and thank God there were two byes.",
     "featured": [
       {
         "matchup": 1,
-        "hook": "",
-        "body": "",
+        "hook": "ONCE IN A LIFETIME 🪑",
+        "body": "“It’s okay tho, everyone knows only the playoffs matter 😤”\n\nMe last Tuesday. Six days later, Mateo beats me 177.58–168.10. We share the league record for highest-scoring matchup (345.68). Highest losing score is all mine.\n\nWeek 8 I talked shit about beating Mateo with HIS OLD QB. Monday night I’m up 8.36 watching that same QB hand off to MY OLD RB.\n\nBY GOD, THAT’S KENNETH WALKER’S MUSIC 😭\n\nK9 scores twice. 24.30 to Mahomes’ 6.46. This mf hit me with a steel chair I traded him in Week 4.\n\nMateo got himself 13.90 starting Tremble over Marks. I got him 14.20 benching Addison for Allgeier.\n\nWe both managed Mateo’s team. I beat him by 0.30 🫡",
         "receipts": [
           {
-            "label": "Chuba Hubbard, pick 11.03",
-            "value": "24.50"
+            "label": "Tremble, added after dropping Daniel Jones",
+            "value": "17.00"
           },
           {
-            "label": "Patrick Mahomes, pick 5.03",
-            "value": "6.46"
+            "label": "Joe Milton on my bench",
+            "value": "22.80"
           },
           {
-            "label": "Andy Dalton on the bench",
+            "label": "Andy Dalton, $36 to watch",
             "value": "24.26"
           }
         ]
       },
       {
-        "matchup": 4,
-        "hook": "",
-        "body": "",
+        "matchup": 2,
+        "hook": "0–3 IS THE NEW 28–3 🐐",
+        "body": "Andrew went from 0–3 to 6–4 with Brady on his roster. I figured he was the Patriots.\n\nTed Hurst III on his bench last week? 22.50.\nKhalil Shakir on his bench this week? 22.50.\n\nBro’s got 22.50 on autopay 😭\n\nShakir over Omar Cooper Jr. and Andrew wins by 3.18. Sunday at 6:17 p.m., Andrew opens Sleeper and cuts the man responsible.\n\nTOM BRADY.\n\nJit wins 128.12–110.70 with Dak’s 28.04 on the bench. From scouting Jeremiah Smith at 1–4 to one win from the chip.\n\nTurns out Andrew was the fucking Falcons the whole time 💀",
         "receipts": [
           {
-            "label": "Josh Allen, pick 1.03",
-            "value": "32.54"
+            "label": "Khalil Shakir, Andrew’s bench",
+            "value": "22.50"
           },
           {
-            "label": "Drake London, pick 3.01",
-            "value": "0.00"
+            "label": "Omar Cooper Jr., Andrew’s flex",
+            "value": "1.90"
           },
           {
-            "label": "Colby Parkinson on the bench",
-            "value": "15.10"
-          }
-        ]
-      },
-      {
-        "matchup": 5,
-        "hook": "",
-        "body": "",
-        "receipts": [
-          {
-            "label": "Caleb Williams, pick 2.02",
-            "value": "32.04"
-          },
-          {
-            "label": "Jaxon Smith-Njigba, pick 1.06",
-            "value": "15.00"
-          },
-          {
-            "label": "Emanuel Wilson on the bench",
-            "value": "10.10"
+            "label": "Dak Prescott, Jit’s bench",
+            "value": "28.04"
           }
         ]
       }
     ],
-    "meme": null
+    "meme": {
+      "rosterId": 1,
+      "caption": "Once in a Lifetime. Thank God there were two byes.",
+      "src": "/assets/week-15.webp",
+      "alt": "WrestleMania XV. Jag as John Cena scores 168.10 against a grinning Mateo as The Rock with 177.58, a league record of 345.68 combined. Below, the Ass-Star Weekend split portrait pairs Cody’s orange cat at 108.66 with Jorge’s samurai at 108.78. Thank God there were two byes.",
+      "width": 1024,
+      "height": 1536
+    },
+    "cover": "meme"
+  },
+  "leagueNote": {
+    "hook": "ASS-STAR WEEKEND 🛌",
+    "body": "No. 1 Cody (108.66) finished 10th. No. 2 Jorge (108.78) finished 9th. Exactly 0.12 apart.\n\nThe closest game of the week was the one nobody played.\n\nPranav, Adi, Arjun and Kartik against Cody, Jorge, Jit and Andrew? Cancún goes 16–0.\n\nFuck it, give Cody and Jorge the No. 3 seed too.\n\nMateo + Jag — 345.68\nCody + Jorge + Jit — 345.56\n\nTHE TOP THREE SEEDS LOSE A 3-ON-2 HANDICAP MATCH BY THE SAME FUCKING 0.12 😭\n\nFour of those five guys are in the semis. The fifth one has to write the recap."
   },
   "scout": {
     "1": [

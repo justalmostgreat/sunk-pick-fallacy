@@ -72,7 +72,15 @@ omitting `meme:` removes it. The parser strips quoted email history and reports 
 - `components/program.tsx` `OVAL_COPY`: a cover-only copy of a week's picture (same photo and inks, caption fitted to the oval)
   for when the story picture's caption would clip; the story keeps the original. Weeks 5 and 8 use one.
 - `components/program.tsx` `SQUARE_COVER`: shows a week's cover picture whole and big in a square-cornered frame instead of
-  the oval (the commissioner's call for Week 14's edge-to-edge poster). No cover copy needed.
+  the oval (the commissioner's call for Week 14's edge-to-edge poster). No cover copy needed. A finished `week-<N>.webp`
+  named in `meme-image:` is used as is, in full color (Week 15); any other file name is reprinted in the two inks.
+- `lib/weeks/<N>.json` `leagueNote`: an optional closing story that isn't about a game (hook and body, Week 15), printed after the
+  featured games without a score box. It sits outside `recap`, so rerunning the blurb or the snapshot keeps it. In any story body,
+  a blank line starts a new paragraph; the blurb importer collapses them, so put them back in the JSON afterwards.
+- `lib/weeks/<N>.json` `byes`: teams Sleeper gave no opponent (null `matchup_id`), from `lib/finals.ts`. Never pair them. Frozen standings
+  stop at the regular season; playoff scores only appear in the finals.
+- The Court (home page only, `.court` in `app/globals.css`): the throne under rank 1, the watchman under rank 10, the Wall at the
+  playoff line, and `OFFICES` by dynasty rank in `components/program.tsx`. All follow the rank, never a manager. Back issues stay plain.
 - `lib/insights.ts` `WEIGHT`: how often each kind of scout's note comes up (the commissioner's ratings; 1 = full rate).
   The season-long notes (start/sit swaps, dropped players who'd have flipped a loss, schedule swaps, trades, draft regret)
   come from `lib/deep-notes.ts`; the Tuesday snapshot saves them in the latest week's JSON (`node scripts/deep-notes.mjs <week>` refreshes one).
