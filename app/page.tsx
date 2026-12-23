@@ -1,4 +1,4 @@
-import { BackIssues, Cover, DynastyList, Finals, Footer, LiveStandings, Recap, StandingsTable, PLAYOFF_START, isPostseason } from "@/components/program";
+import { BackIssues, Cover, DraftOrder, DynastyList, Finals, Footer, LiveStandings, Recap, StandingsTable, PLAYOFF_START, isPostseason } from "@/components/program";
 import { LiveRefresh } from "@/components/live-refresh";
 import { Price } from "@/components/price";
 import { scoutNotes } from "@/lib/insights";
@@ -41,6 +41,7 @@ async function loadLive() {
 
 export default async function Home() {
   const last = weeks[weeks.length - 1];
+  const draft = weeks.findLast(w => w.season === last.season && w.draftOrder?.length);
   const recap = [...weeks].reverse().find(w => w.recap?.featured.length);
   const live = await loadLive().catch(() => null);
   const names = live?.names ?? last.teams;
@@ -72,6 +73,8 @@ export default async function Home() {
           ? <LiveStandings rows={live.rows} names={names} before={live.kickoff} href={href} />
           : <StandingsTable snap={last} href={href} />}
       </section>
+
+      {draft && <DraftOrder snap={draft} />}
 
       {dynasty && <section aria-labelledby="dynasty" data-track-section="dynasty_rankings">
         <h2 className="shead" id="dynasty">Dynasty power rankings</h2>

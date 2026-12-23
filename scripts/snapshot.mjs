@@ -52,6 +52,7 @@ const previous = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
 const scout = latest ? await seasonNotes(week, { league, rosters, users, matchups: weeks }) : previous.scout ?? null;
 const snapshot = {
   week, season: league.season, capturedAt: new Date().toISOString(), teams, finals, ...(byes.length && { byes }), standings, dynasty, mvp,
+  ...(previous.draftOrder && { draftOrder: previous.draftOrder }),
   recap: previous.recap ?? null, ...(previous.leagueNote && { leagueNote: previous.leagueNote }), scout,
 };
 writeFileSync(file, JSON.stringify(snapshot, null, 2) + "\n");

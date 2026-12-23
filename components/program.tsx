@@ -142,6 +142,39 @@ export function StandingsTable({ snap, href }: { snap: Snapshot; href?: Href }) 
   </table>;
 }
 
+// Standings keep their original seeds. The four clubs below the Wall have their own race.
+export function DraftOrder({ snap }: { snap: Snapshot }) {
+  const rows = snap.draftOrder;
+  if (!rows?.length) return null;
+  const coach = (id: number) => firstNames[id] ?? snap.teams[id].name;
+  const weeks = [15, 16, 17];
+  const draw = rows.some(r => r.pick === null);
+  return <section className="race" aria-labelledby="max-pf">
+    <h2 className="shead" id="max-pf">Race for 1.01</h2>
+    <p className="sub">{Number(snap.season) + 1} rookie draft · {snap.week < 17 ? `Provisional through Week ${snap.week}` : "Through Week 17 · Pending stat corrections"}</p>
+    <table className="draft-board">
+      <caption className="sr-only">Non-playoff draft order by lowest Max PF. Gap is points above the leader.</caption>
+      <thead><tr>
+        <th scope="col">Pick</th><th scope="col">Coach</th>
+        {weeks.map(w => <th scope="col" key={w} className="split">Wk {w}</th>)}
+        <th scope="col">Max PF</th><th scope="col">Gap</th>
+      </tr></thead>
+      <tbody>{rows.map(r => <tr key={r.rosterId} className={r.pick === 1 ? "first-pick" : undefined}>
+        <td className="slot"><span>{r.pick === null ? "Tied" : `1.0${r.pick}`}</span></td>
+        <th scope="row">{coach(r.rosterId)}
+          {r.ownerId !== r.rosterId && <small>Pick to {coach(r.ownerId)}</small>}
+          {r.weekly.length > 1 && <small className="splits">{r.weekly.map((n, i) => <span key={weeks[i]}>W{weeks[i]} {pts(n)}</span>)}</small>}
+        </th>
+        {weeks.map((w, i) => <td className="split" key={w}>{r.weekly[i] == null ? <span aria-label="Pending">—</span> : pts(r.weekly[i])}</td>)}
+        <td className="total">{pts(r.total)}</td>
+        <td>{r.total === rows[0].total ? "—" : `+${pts(r.total - rows[0].total)}`}</td>
+      </tr>)}</tbody>
+    </table>
+    <p className="sub">Lowest Max PF in Weeks <span>15–17</span> picks first. Each week’s best legal lineup can include bench and taxi players.</p>
+    {draw && <p className="sub">If Max PF and regular-season record are still tied after Week 17, the commissioner draws for those picks.</p>}
+  </section>;
+}
+
 export function DynastyList({ rows, names, before, href, notes, offices }: { rows: DynastyRow[]; names: Names; before?: Map<number, number>; href?: Href; notes?: Map<number, Note>; offices?: boolean }) {
   return <ol className="dynasty">{rows.map((d, i) => {
     const hurt = d.hurt.find(h => h.status === "IR" && h.rank <= 100);
