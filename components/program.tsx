@@ -10,7 +10,7 @@ import { LEAGUE_ID } from "@/lib/sleeper";
 import type { Snapshot } from "@/lib/weeks";
 
 export const PLAYOFF_TEAMS = 6; // Sleeper settings.playoff_teams
-const PLAYOFF_START = 15; // Sleeper settings.playoff_week_start
+export const PLAYOFF_START = 15; // Sleeper settings.playoff_week_start
 /** From here on the standings are the finished regular season: playoff results never move them. */
 export const isPostseason = (week: number) => week >= PLAYOFF_START;
 

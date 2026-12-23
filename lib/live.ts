@@ -38,7 +38,7 @@ export type WinLoss = { wins: number; losses: number; ties: number };
 export type LiveRow = WinLoss & {
   rosterId: number; pf: number; pa: number;
   week: Week | null;
-  projected: WinLoss | null; // the record with this week's game to whoever is favored (the real result once final); null until it kicks off, and once Sleeper has counted the week
+  projected: WinLoss | null; // the record with this week's game to whoever is favored (the real result once final); null until it kicks off, once Sleeper has counted the week, and all through the playoffs
   standingWins: number; // the projected record (or the record, when there's none) in wins, ties as half
   busts: { name: string; points: number }[];
 };
@@ -50,16 +50,18 @@ type Input = {
   scoring: Record<string, number>;
   clock: Clock;
   countWeek: boolean; // false once Sleeper has folded this week into the season record
+  playoffs?: boolean; // from the league's playoff_week_start on: the records are final, and Sleeper never adds a playoff game to them
   top100?: Set<string>; // Sleeper ids of FantasyCalc's top 100, for busts
 };
 
 // The table now: record so far, plus each of this week's games that has kicked off, to whoever is favored to win it.
+// In the playoffs both tables are the finished regular season: a playoff game is never added, so it's never taken back out.
 export const liveStandings = (input: Input) => standings(input, false);
 // The table before this week counted for anything: the baseline for the up/down arrows.
 export const kickoffStandings = (input: Input) => standings(input, true);
 
 function standings(input: Input, kickoff: boolean): LiveRow[] {
-  const { rosters, matchups, projections, scoring, clock, countWeek, top100 = new Set() } = input;
+  const { rosters, matchups, projections, scoring, clock, countWeek, playoffs = false, top100 = new Set() } = input;
   const proj = new Map(projections.map(p => [p.player_id, p]));
   type Team = { points: number; projected: number; variance: number; started: boolean; done: boolean; matchup: number | null; busts: LiveRow["busts"] };
   const teams = new Map<number, Team>();
@@ -103,14 +105,14 @@ function standings(input: Input, kickoff: boolean): LiveRow[] {
     let pf = s.fpts + (s.fpts_decimal ?? 0) / 100;
     let pa = (s.fpts_against ?? 0) + (s.fpts_against_decimal ?? 0) / 100;
     // At kickoff Sleeper hadn't counted this week, so if it has since, the baseline takes the real result back out.
-    if (kickoff && !countWeek && week?.opponent != null) {
+    if (kickoff && !countWeek && !playoffs && week?.opponent != null) {
       const d = week.points - week.oppPoints;
       wins -= +(d > 0); losses -= +(d < 0); ties -= +(d === 0);
       pf -= week.points; pa -= week.oppPoints;
     }
     // A game counts once a starter on either side has kicked off: to whoever is favored, and to the winner once it's final.
     // Until then it moves nothing, whatever the projections say.
-    const share = kickoff || !countWeek || week?.opponent == null || week.state === "pre" ? null
+    const share = kickoff || playoffs || !countWeek || week?.opponent == null || week.state === "pre" ? null
       : week.winProb > 0.5 ? 1 : week.winProb < 0.5 ? 0 : 0.5;
     const projected = share === null ? null : { wins: wins + +(share === 1), losses: losses + +(share === 0), ties: ties + +(share === 0.5) };
     const rec = projected ?? { wins, losses, ties };

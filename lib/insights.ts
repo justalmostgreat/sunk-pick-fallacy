@@ -37,11 +37,12 @@ type Facts = {
   dynasty: DynastyRow[];
   first: Partial<Record<number, string>>; // roster id → first name
   live?: LiveRow[]; // this week, while it's being played
+  playoffStart: number; // the first playoff week: games from here on never count toward a season record
 };
 
 // Everything notable and true about each team right now, scored by how interesting it is.
 export function noteCandidates(input: Facts): Map<number, (Note & { score: number })[]> {
-  const { weeks, dynasty, first, live } = input;
+  const { weeks, dynasty, first, live, playoffStart } = input;
   const latest = weeks.at(-1);
   const who = (id: number) => first[id] ?? latest?.teams[id]?.name ?? "them";
   const ids = dynasty.map(d => d.rosterId);
@@ -57,14 +58,16 @@ export function noteCandidates(input: Facts): Map<number, (Note & { score: numbe
       if (pts > high.points) high = { id: me, points: pts, week: wk.week };
       if (pts < low.points) low = { id: me, points: pts, week: wk.week };
     }
-    for (const [id, pts] of scores) {
+    if (wk.week < playoffStart) for (const [id, pts] of scores) {
       const ap = allPlay.get(id);
       if (ap) for (const [, other] of scores) { if (other < pts) ap.w++; else if (other > pts) ap.l++; }
     }
   }
 
   const avg = (id: number) => { const g = games.get(id)!; return g.length ? g.reduce((s, x) => s + x.points, 0) / g.length : 0; };
-  const against = (id: number) => games.get(id)!.reduce((s, x) => s + x.oppPoints, 0);
+  // The regular season, for anything the official table also states: records, and points against.
+  const regular = (id: number) => games.get(id)!.filter(x => x.week < playoffStart);
+  const against = (id: number) => regular(id).reduce((s, x) => s + x.oppPoints, 0);
   const byAvg = [...ids].sort((a, b) => avg(b) - avg(a));
   const byAgainst = [...ids].sort((a, b) => against(b) - against(a));
   const byAge = dynasty.filter(d => d.age).sort((a, b) => a.age! - b.age!);
@@ -87,8 +90,8 @@ export function noteCandidates(input: Facts): Map<number, (Note & { score: numbe
       else if (r === ids.length) add("average", 3, `Averaging ${f1(avg(id))} a week, worst in the league.`);
       else if (r >= ids.length - 2) add("average", 1.5, `Averaging ${f1(avg(id))} a week, ${ord(r)} of ${ids.length}.`);
 
-      const ap = allPlay.get(id)!, wins = g.filter(x => x.won).length, losses = g.length - wins;
-      const luck = ap.w / Math.max(1, ap.w + ap.l) - wins / g.length;
+      const ap = allPlay.get(id)!, season = regular(id), wins = season.filter(x => x.won).length, losses = season.length - wins;
+      const luck = ap.w / Math.max(1, ap.w + ap.l) - wins / season.length;
       if (luck >= 0.25) add("luck", 3 + luck * 4, `${ap.w}–${ap.l} against the whole league, ${wins}–${losses} in real life. Unlucky.`);
       if (luck <= -0.25) add("luck", 3 - luck * 4, `${wins}–${losses}, but ${ap.w}–${ap.l} against the whole league. Lucky.`);
 

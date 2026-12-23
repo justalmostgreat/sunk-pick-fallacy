@@ -9,6 +9,7 @@ type Move = { type: string; status: string; adds: Record<string, number> | null;
 
 export type Season = {
   week: number; // the latest finished week; matchups, projected and stats cover weeks 1..week
+  playoffStart: number; // league.settings.playoff_week_start: games from here on never count toward a record
   slots: string[]; // league.roster_positions
   scoring: Record<string, number>;
   teams: Record<number, string>; // roster id → team name
@@ -56,7 +57,10 @@ export function seasonKit(s: Season) {
     const roster = m.players ?? [];
     games.get(m.roster_id)?.push({ week: w, points: m.points ?? 0, opp: o.roster_id, oppPoints: o.points ?? 0, starters: m.starters, bench: roster.filter(p => !m.starters.includes(p)), pp: m.players_points ?? {}, roster });
   }
-  const real = (id: number) => games.get(id)!.map(g => result(g.points, g.oppPoints));
+  // The regular season alone. Every record, real or what-if, counts these games only, so it agrees with the official
+  // table. Notes about one game use all of them, playoffs included.
+  const regular = (id: number) => games.get(id)!.filter(g => g.week < s.playoffStart);
+  const real = (id: number) => regular(id).map(g => result(g.points, g.oppPoints));
   const scoreOf = (id: number, w: number) => games.get(id)!.find(g => g.week === w)?.points ?? 0;
   // The best legal lineup from a pool of players, filling the narrowest slots first.
   const bestLineup = (pool: string[], pts: (p: string) => number) => {
@@ -78,23 +82,23 @@ export function seasonKit(s: Season) {
     }
     return best;
   };
-  return { weeks, ids, who, name, pos, slots, fits, games, real, scoreOf, bestLineup, swapIn };
+  return { weeks, ids, who, name, pos, slots, fits, games, regular, real, scoreOf, bestLineup, swapIn };
 }
 
 export function deepNotes(s: Season): Record<number, Candidate[]> {
   const N = s.week;
-  const { ids, who, name, pos, slots, fits, games, real, scoreOf, bestLineup, swapIn } = seasonKit(s);
+  const { ids, who, name, pos, slots, fits, games, regular, real, scoreOf, bestLineup, swapIn } = seasonKit(s);
   const out = new Map<number, Candidate[]>(ids.map(id => [id, []]));
   const add = (id: number, kind: string, score: number, text: string) => out.get(id)?.push({ kind, score: Math.round(score * 100) / 100, text });
 
   for (const id of ids) {
     const g = games.get(id)!;
     if (!g.length) continue;
-    const rs = real(id), rec = record(rs);
+    const reg = regular(id), rs = real(id), rec = record(rs); // rs lines up with reg, game for game
 
     // 1. The one swap: the bench player who, started over the same starter every week both were options, flips the most games.
     const pairs = new Map<string, { b: string; st: string; weeks: number[]; rs: number[]; gain: number }>();
-    g.forEach((x, gi) => x.starters.forEach((st, i) => {
+    reg.forEach((x, gi) => x.starters.forEach((st, i) => {
       if (st === "0") return;
       for (const b of x.bench) {
         if (!fits(slots[i], b)) continue;
@@ -108,7 +112,7 @@ export function deepNotes(s: Season): Record<number, Candidate[]> {
     const swap = [...pairs.values()].filter(p => p.weeks.length >= 2 && name(p.b) && name(p.st) && wins(p.rs) > wins(rs))
       .sort((a, b) => wins(b.rs) - wins(a.rs) || b.gain - a.gain)[0];
     if (swap) {
-      const more = wins(swap.rs) - wins(rs), fresh = swap.weeks.includes(N) && swap.rs[g.length - 1] !== rs[g.length - 1];
+      const more = wins(swap.rs) - wins(rs), fresh = swap.weeks.includes(N) && swap.rs.at(-1) !== rs.at(-1);
       add(id, "swap", 3 + more + (fresh ? 1 : 0), `Starting ${name(swap.b)} over ${name(swap.st)} in the ${swap.weeks.length} weeks ${who(id)} had both would have made ${who(id)} ${record(swap.rs)}, not ${rec}${swap.gain < 0 ? `, even though ${name(swap.b)} scored ${f1(-swap.gain)} fewer points` : ""}.`);
     }
 
@@ -120,29 +124,29 @@ export function deepNotes(s: Season): Record<number, Candidate[]> {
     if (call) add(id, "costly call", 2.5 + (call.x.week === N ? 2.5 : 0), `Lost Week ${call.x.week} to ${who(call.x.opp)} by ${f2(call.x.oppPoints - call.x.points)} with ${name(call.b)}’s ${f2(call.x.pp[call.b] ?? 0)} on the bench. ${name(call.st)} started and scored ${f2(call.x.pp[call.st] ?? 0)}.`);
 
     // 3. Perfect-lineup record.
-    const perfect = g.map(x => result(bestLineup([...x.starters, ...x.bench].filter(p => p !== "0"), p => x.pp[p] ?? 0), x.oppPoints));
-    const benched = g.reduce((a, x) => a + bestLineup([...x.starters, ...x.bench].filter(p => p !== "0"), p => x.pp[p] ?? 0) - x.points, 0);
+    const perfect = reg.map(x => result(bestLineup([...x.starters, ...x.bench].filter(p => p !== "0"), p => x.pp[p] ?? 0), x.oppPoints));
+    const benched = reg.reduce((a, x) => a + bestLineup([...x.starters, ...x.bench].filter(p => p !== "0"), p => x.pp[p] ?? 0) - x.points, 0);
     if (wins(perfect) - wins(rs) >= 2) add(id, "perfect", 2 + (wins(perfect) - wins(rs)) / 2, `With the best possible lineup every week, ${who(id)} would be ${record(perfect)}, not ${rec}. ${f1(benched)} points have sat on the bench.`);
 
     // 5. Without the star: the top scorer's starts go to the best bench option instead.
     const totals = new Map<string, number>();
-    for (const x of g) for (const st of x.starters) if (st !== "0") totals.set(st, (totals.get(st) ?? 0) + (x.pp[st] ?? 0));
+    for (const x of reg) for (const st of x.starters) if (st !== "0") totals.set(st, (totals.get(st) ?? 0) + (x.pp[st] ?? 0));
     const [star, starPts] = [...totals].sort((a, b) => b[1] - a[1])[0] ?? [];
     if (star && name(star)) {
-      const without = g.map(x => {
+      const without = reg.map(x => {
         const i = x.starters.indexOf(star);
         if (i < 0) return result(x.points, x.oppPoints);
         const sub = Math.max(0, ...x.bench.filter(b => fits(slots[i], b)).map(b => x.pp[b] ?? 0));
         return result(x.points - (x.pp[star] ?? 0) + sub, x.oppPoints);
       });
-      const all = g.reduce((a, x) => a + x.points, 0);
+      const all = reg.reduce((a, x) => a + x.points, 0);
       if (wins(rs) - wins(without) >= 1) add(id, "star", 2 + wins(rs) - wins(without), `Take away ${name(star)} and ${who(id)} is ${record(without)}, not ${rec}. ${name(star)} has scored ${Math.round((100 * starPts) / all)}% of the team’s points.`);
     }
 
     // 6 and 20. The schedule multiverse: these scores against every other team's opponents.
     const swapped = ids.filter(o => o !== id && games.get(o)!.length).map(o => {
       const theirs = games.get(o)!;
-      const r = g.map(x => {
+      const r = reg.map(x => {
         const opp = theirs.find(t => t.week === x.week)?.opp;
         return opp === undefined ? result(x.points, x.oppPoints) : result(x.points, scoreOf(opp === id ? o : opp, x.week));
       });
@@ -165,15 +169,15 @@ export function deepNotes(s: Season): Record<number, Candidate[]> {
 
     // 7 and 20. As projected: every game decided by Sleeper's projections for the starters.
     const proj = (team: number, w: number) => (games.get(team)!.find(x => x.week === w)?.starters ?? []).reduce((a, p) => a + (s.projected[w - 1]?.[p] ?? 0), 0);
-    const asProj = g.map(x => result(proj(id, x.week), proj(x.opp, x.week)));
-    const gap = !g.every(x => proj(id, x.week) > 0) ? 0 : wins(rs) - wins(asProj); // no projections, no comparison
+    const asProj = reg.map(x => result(proj(id, x.week), proj(x.opp, x.week)));
+    const gap = !reg.every(x => proj(id, x.week) > 0) ? 0 : wins(rs) - wins(asProj); // no projections, no comparison
     if (/projection/i.test(s.teams[id] ?? "") && Math.abs(gap) >= 1) add(id, "lore", 2.5 + Math.abs(gap) / 2, `${s.teams[id]}, as advertised: ${record(asProj)} if every game had gone to Sleeper’s projections, ${rec} in real life.`);
     else if (gap >= 2) add(id, "projected", 2.5 + gap / 2, `If every game had gone to Sleeper’s projections, ${who(id)} would be ${record(asProj)}. ${who(id)} is ${rec}.`);
     else if (gap <= -2) add(id, "projected", 2.5 - gap / 2, `${who(id)} would be ${record(asProj)} if every game had gone to Sleeper’s projections. ${who(id)} is ${rec}, with ${asProj.filter((r, i) => r === 1 && rs[i] === 0).length} losses as the favorite.`);
-    const last = g.at(-1)!;
+    const last = g.at(-1)!, lastResult = result(last.points, last.oppPoints);
     const by = Math.abs(proj(id, N) - proj(last.opp, N)), margin = Math.abs(last.points - last.oppPoints);
-    if (last.week === N && asProj.at(-1) !== rs.at(-1) && rs.at(-1) !== 0.5 && by >= 0.5) {
-      add(id, "projected", 4 + by / 15, rs.at(-1) === 1
+    if (last.week === N && result(proj(id, N), proj(last.opp, N)) !== lastResult && lastResult !== 0.5 && by >= 0.5) {
+      add(id, "projected", 4 + by / 15, lastResult === 1
         ? `Sleeper had ${who(id)} losing Week ${N} by ${f1(by)}. ${who(id)} won by ${f2(margin)}.`
         : `Sleeper had ${who(id)} beating ${who(last.opp)} by ${f1(by)} in Week ${N}. ${who(id)} lost by ${f2(margin)}.`);
     }
@@ -205,7 +209,8 @@ export function deepNotes(s: Season): Record<number, Candidate[]> {
     const high = (o: number) => Math.max(...games.get(o)!.map(x => x.points));
     const curses = g.filter(x => x.points < x.oppPoints && x.oppPoints >= high(x.opp));
     if (last.week === N && curses.includes(last)) add(id, "cursed", 4.5, `${who(last.opp)} saved a season-high ${f2(last.oppPoints)} for ${who(id)} in Week ${N}.`);
-    if (curses.length >= 2) add(id, "cursed", 2.5 + curses.length / 2, `${curses.length} of ${who(id)}’s ${rs.filter(r => r === 0).length} losses came on the opponent’s best day of the season.`);
+    const seasonCurses = curses.filter(x => reg.includes(x)); // the count is out of the regular season's losses
+    if (seasonCurses.length >= 2) add(id, "cursed", 2.5 + seasonCurses.length / 2, `${seasonCurses.length} of ${who(id)}’s ${rs.filter(r => r === 0).length} losses came on the opponent’s best day of the season.`);
 
     // 17. Ghost starters: started, didn't play.
     const ghosts = g.flatMap(x => x.starters.filter(p => p !== "0" && name(p) && !s.stats[x.week - 1]?.[p]?.played).map(p => ({ p, week: x.week })));
@@ -252,17 +257,20 @@ export function deepNotes(s: Season): Record<number, Candidate[]> {
     if (flips.length) gotAway.set(d.id, [...(gotAway.get(d.id) ?? []), { p: d.p, week: d.week, flips, points }]);
   }
   for (const [id, ghosts] of gotAway) {
-    const rs = real(id);
+    const reg = regular(id), rs = real(id);
     for (const x of ghosts) {
+      // The record it would have made. A flipped playoff game counts as a win, never toward the record.
+      const flipped = reg.filter(y => x.flips.includes(y)).length;
+      const would = flipped ? `: ${who(id)} would be ${record(rs.map((r, i) => (x.flips.includes(reg[i]) ? 1 : r)))}${flipped < x.flips.length ? " in the regular season" : ""}` : "";
       const now = ids.find(o => s.rosters[o]?.includes(x.p));
       const where = now === id ? "" : now ? ` ${name(x.p)} is on ${who(now)}’s roster now.` : ` ${name(x.p)} is still a free agent.`;
       const latest = x.flips.find(f => f.week === N);
-      const more = x.flips.length > 1 ? ` That’s ${x.flips.length} wins ${name(x.p)} would have added: ${who(id)} would be ${record(rs.map((r, i) => (x.flips.includes(games.get(id)![i]) ? 1 : r)))}.` : "";
+      const more = x.flips.length > 1 ? ` That’s ${x.flips.length} wins ${name(x.p)} would have added${would}.` : "";
       add(id, "got away", 3 + x.flips.length + (latest ? 2.5 : 0), latest
         ? `${who(id)} dropped ${name(x.p)} in Week ${x.week}. ${name(x.p)}’s ${f2(x.points[N])} in Week ${N} would have beaten ${who(latest.opp)} instead of losing by ${f2(latest.oppPoints - latest.points)}.${more}${where}`
         : x.flips.length === 1
           ? `Keeping ${name(x.p)}, dropped in Week ${x.week}, would have flipped ${who(id)}’s Week ${x.flips[0].week} loss to ${who(x.flips[0].opp)}: ${name(x.p)} scored ${f2(x.points[x.flips[0].week])}.${where}`
-          : `Keeping ${name(x.p)}, dropped in Week ${x.week}, would have flipped ${x.flips.length} of ${who(id)}’s losses: ${who(id)} would be ${record(rs.map((r, i) => (x.flips.includes(games.get(id)![i]) ? 1 : r)))}.${where}`);
+          : `Keeping ${name(x.p)}, dropped in Week ${x.week}, would have flipped ${x.flips.length} of ${who(id)}’s losses${would}.${where}`);
     }
   }
 
@@ -330,7 +338,7 @@ export function deepNotes(s: Season): Record<number, Candidate[]> {
     add(bottom, "rooms", 2, `${who(bottom)}’s ${position}s have ${f1(room(bottom))} points all season. ${who(top)}’s have ${f1(room(top))}.`);
     add(top, "rooms", 2, `${who(top)}’s ${position}s lead the league with ${f1(room(top))} points, ${(room(top) / Math.max(1, room(bottom))).toFixed(1)} times the worst ${position} room.`);
   }
-  const benchRecord = (id: number) => games.get(id)!.map(x => result(bestLineup(x.bench, p => x.pp[p] ?? 0), x.oppPoints));
+  const benchRecord = (id: number) => regular(id).map(x => result(bestLineup(x.bench, p => x.pp[p] ?? 0), x.oppPoints));
   const winners = played.filter(id => wins(benchRecord(id)) >= 1);
   for (const id of winners) add(id, "bench team", 2 + wins(benchRecord(id)), `${who(id)}’s bench, playing as its own team, would be ${record(benchRecord(id))}${winners.length === 1 ? `. No other bench has won a game` : ""}.`);
 
@@ -349,7 +357,8 @@ type Options = { top100?: Set<string>; commissioner?: number; playoffTeams?: num
 
 export function weekReport(s: Season, { top100 = new Set(), commissioner, playoffTeams = 6 }: Options = {}): WeekReport {
   const N = s.week;
-  const { ids, who, name, slots, fits, games, bestLineup, swapIn } = seasonKit(s);
+  const { ids, who, name, slots, fits, games, regular, bestLineup, swapIn } = seasonKit(s);
+  const playoffs = N >= s.playoffStart;
   const at = (id: number, w = N) => games.get(id)?.find(g => g.week === w);
   const playing = ids.filter(id => at(id));
   const proj = (g: Game) => g.starters.reduce((a, p) => a + (s.projected[g.week - 1]?.[p] ?? 0), 0);
@@ -359,9 +368,10 @@ export function weekReport(s: Season, { top100 = new Set(), commissioner, playof
   const starters = (g: Game) => g.starters.filter(p => p !== "0" && name(p));
   const perYard = s.scoring.rush_yd || 0.1, perPass = s.scoring.pass_yd || 0.04;
 
-  // Standings (record, then points) after this week and before it, and each team's run of results.
+  // Standings (record, then points) after this week and before it, and each team's run of results. The table stops at the
+  // regular season, so in the playoffs before and after are the same and nobody moves.
   const table = (upTo: number) => ids.map(id => {
-    const g = games.get(id)!.filter(x => x.week <= upTo), rs = g.map(x => result(x.points, x.oppPoints));
+    const g = regular(id).filter(x => x.week <= upTo), rs = g.map(x => result(x.points, x.oppPoints));
     return { id, wins: rs.reduce((a: number, b) => a + b, 0), rec: record(rs), pf: g.reduce((a, x) => a + x.points, 0) };
   }).sort((a, b) => b.wins - a.wins || b.pf - a.pf);
   const after = table(N), before = N > 1 ? table(N - 1) : null;
@@ -471,7 +481,7 @@ export function weekReport(s: Season, { top100 = new Set(), commissioner, playof
       const r = rank(after, team), m = before ? rank(before, team) - r : 0;
       return `${who(team)} ${after.find(x => x.id === team)!.rec}, ${ord(r)}${m > 0 ? ` (up ${m})` : m < 0 ? ` (down ${-m})` : ""}`;
     };
-    add(0, `Now: ${standing(W)} · ${standing(L)}.`);
+    add(0, `${playoffs ? "Regular season" : "Now"}: ${standing(W)} · ${standing(L)}.`);
     if (commissioner && [W, L].includes(commissioner)) angles.push({ weight: 1, text: "", tag: "the commissioner is in it" });
 
     // Receipts for the blurb: each side's top scorer, its biggest surprise each way, and top-100 busts.
@@ -513,7 +523,7 @@ export function weekReport(s: Season, { top100 = new Set(), commissioner, playof
   const hi = playing.reduce((x, y) => (at(y)!.points > at(x)!.points ? y : x)), lo = playing.reduce((x, y) => (at(y)!.points < at(x)!.points ? y : x));
   around.push(`High: ${who(hi)} ${f2(at(hi)!.points)}. Low: ${who(lo)} ${f2(at(lo)!.points)}.`);
   const fmt = (t: (typeof after)[number]) => `${who(t.id)} ${t.rec}`;
-  around.push(`In the playoffs today: ${after.slice(0, playoffTeams).map(fmt).join(", ")}. Outside: ${after.slice(playoffTeams).map(fmt).join(", ")}.`);
+  around.push(`${playoffs ? "Final seeds" : "In the playoffs today"}: ${after.slice(0, playoffTeams).map(fmt).join(", ")}. ${playoffs ? "Missed the playoffs" : "Outside"}: ${after.slice(playoffTeams).map(fmt).join(", ")}.`);
   if (before) {
     const moves = ids.map(id => ({ id, by: rank(before, id) - rank(after, id) })).filter(m => Math.abs(m.by) >= 2).sort((x, y) => y.by - x.by);
     if (moves.length) around.push(`On the move: ${moves.map(m => `${who(m.id)} ${m.by > 0 ? "up" : "down"} ${Math.abs(m.by)} to ${ord(rank(after, m.id))}`).join(", ")}.`);

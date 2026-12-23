@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Native document links avoid Vinext production router failures. */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BackIssues, Cover, DynastyList, Finals, Footer, Recap, StandingsTable, isPostseason } from "@/components/program";
+import { BackIssues, Cover, DynastyList, Finals, Footer, Recap, StandingsTable, PLAYOFF_START, isPostseason } from "@/components/program";
 import { Price } from "@/components/price";
 import { scoutNotes } from "@/lib/insights";
 import { firstNames } from "@/lib/managers";
@@ -50,7 +50,7 @@ export default async function WeekPage(props: Props) {
         <h2 className="shead" id="dynasty">Dynasty power rankings</h2>
         <p className="sub">Which teams are set up as a true dynasty · as of {day(snap.capturedAt)}</p>
         <DynastyList rows={snap.dynasty} names={snap.teams} href={href}
-          notes={scoutNotes({ weeks: weeks.filter(w => w.week <= snap.week), dynasty: snap.dynasty, first: firstNames, seed: (snap.week * 0.618) % 1 })} />
+          notes={scoutNotes({ weeks: weeks.filter(w => w.week <= snap.week), dynasty: snap.dynasty, first: firstNames, playoffStart: PLAYOFF_START, seed: (snap.week * 0.618) % 1 })} />
       </section>}
 
       <Recap snap={snap} />

@@ -1,4 +1,4 @@
-import { BackIssues, Cover, DynastyList, Finals, Footer, LiveStandings, Recap, StandingsTable, isPostseason } from "@/components/program";
+import { BackIssues, Cover, DynastyList, Finals, Footer, LiveStandings, Recap, StandingsTable, PLAYOFF_START, isPostseason } from "@/components/program";
 import { LiveRefresh } from "@/components/live-refresh";
 import { Price } from "@/components/price";
 import { scoutNotes } from "@/lib/insights";
@@ -25,11 +25,13 @@ async function loadLive() {
   const top100 = new Set((values ?? []).filter(v => v.overallRank <= 100).flatMap(v => (v.player.sleeperId ? [v.player.sleeperId] : [])));
   const owner = new Map(users.map(u => [u.user_id, u]));
   const countWeek = league.settings.last_scored_leg < state.week;
-  const input = { rosters, matchups, projections, scoring: league.scoring_settings, clock, countWeek, top100 };
+  const playoffs = state.week >= league.settings.playoff_week_start;
+  const input = { rosters, matchups, projections, scoring: league.scoring_settings, clock, countWeek, playoffs, top100 };
   return {
     week: state.week,
     names: Object.fromEntries(rosters.map(r => [r.roster_id, { name: teamName(owner.get(r.owner_id)) }])),
     countWeek,
+    playoffs,
     rows: liveStandings(input),
     kickoff: rankOf(kickoffStandings(input).map(r => r.rosterId)),
     dynasty: values && dynastyRankings({ rosters, values, traded, projections, season: league.season, rounds: league.settings.draft_rounds, played: league.settings.last_scored_leg, weeks: league.settings.playoff_week_start - 1 }),
@@ -63,7 +65,9 @@ export default async function Home() {
     <main>
       <section aria-labelledby="standings" data-track-section="standings">
         <h2 className="shead" id="standings">Live standings</h2>
-        <p className="sub">{live ? `${live.countWeek ? `Week ${live.week} games count once they kick off, going to the favorite` : `After Week ${live.week}`} · moves are since kickoff` : isPostseason(last.week) ? "Final regular season" : `After Week ${last.week}`}</p>
+        <p className="sub">{live?.playoffs ? `Final regular season · Week ${live.week} playoff scores don’t change the seeds`
+          : live ? `${live.countWeek ? `Week ${live.week} games count once they kick off, going to the favorite` : `After Week ${live.week}`} · moves are since kickoff`
+          : isPostseason(last.week) ? "Final regular season" : `After Week ${last.week}`}</p>
         {live
           ? <LiveStandings rows={live.rows} names={names} before={live.kickoff} href={href} />
           : <StandingsTable snap={last} href={href} />}
@@ -73,7 +77,7 @@ export default async function Home() {
         <h2 className="shead" id="dynasty">Dynasty power rankings</h2>
         <p className="sub">Which teams are set up as a true dynasty{live?.dynasty ? "" : ` · as of Week ${last.week}`}</p>
         <DynastyList rows={dynasty} names={names} before={last.dynasty ? rankOf(last.dynasty.map(d => d.rosterId)) : undefined} href={href}
-          notes={scoutNotes({ weeks, dynasty, first: firstNames, live: live?.rows, seed })} offices />
+          notes={scoutNotes({ weeks, dynasty, first: firstNames, live: live?.rows, playoffStart: PLAYOFF_START, seed })} offices />
       </section>}
 
       {recap && <Recap snap={recap} />}
