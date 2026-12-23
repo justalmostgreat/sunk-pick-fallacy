@@ -29,10 +29,12 @@ export type Snapshot = {
   capturedAt: string;
   teams: Record<string, { name: string; handle: string }>;
   finals: { matchup: number; winner: number; loser: number; winnerPoints: number; loserPoints: number }[];
-  standings: { rosterId: number; wins: number; losses: number; ties: number; pf: number; pa: number }[];
+  byes?: { rosterId: number; points: number }[]; // teams that scored without an opponent that week, in seed order
+  standings: { rosterId: number; wins: number; losses: number; ties: number; pf: number; pa: number }[]; // regular season only
   dynasty: DynastyRow[] | null;
   mvp?: Record<string, { name: string; points: number }>; // each team's top-scoring starter that week
   recap: Recap | null;
+  leagueNote?: { hook: string; body: string } | null; // a closing story about the league, not a game; outside recap so a new blurb leaves it alone
   scout?: Record<string, Candidate[]> | null; // the season-long scout's notes, by roster id (the latest week only)
 };
 

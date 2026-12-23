@@ -1,8 +1,10 @@
 // Self-check for the live and dynasty models: node scripts/check-models.mjs
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { gameClock, kickoffStandings, liveStandings, score } from "../lib/live.ts";
 import { dynastyRankings } from "../lib/dynasty.ts";
 import { deepNotes, weekReport } from "../lib/deep-notes.ts";
+import { regularSeasonTable, weekResults } from "../lib/finals.ts";
 import { noteCandidates, scoutNotes } from "../lib/insights.ts";
 import { cleanReply, parseBlurb, splitHook } from "../lib/blurb.ts";
 import phones from "../lib/coaches.json" with { type: "json" };
@@ -171,6 +173,30 @@ assert.ok(report.games.every(g => g.angles.every(a => a.trim() !== "---"))); // 
 const withDeep = [...weeks.slice(0, -1), { ...weeks.at(-1), scout: { 1: [{ kind: "swap", score: 5, text: "Saved note." }] } }];
 assert.ok(noteCandidates({ weeks: withDeep, dynasty, first: {} }).get(1).some(c => c.text === "Saved note."));
 assert.ok(Array.from({ length: 40 }, (_, s) => scoutNotes({ weeks: withDeep, dynasty, first: {}, seed: s / 40 }).get(1).text).includes("Saved note."));
+
+// A playoff week: four real games and two byes. The byes share a null matchup_id and must never become a game.
+const scored = (roster_id, matchup_id, points) => ({ roster_id, matchup_id, points });
+const playoff = [scored(1, 1, 168.1), scored(2, 2, 110.7), scored(3, 5, 148.44), scored(4, 2, 128.12), scored(5, null, 108.78),
+  scored(6, 4, 134.98), scored(7, 1, 177.58), scored(8, 5, 152.7), scored(9, 4, 142.72), scored(10, null, 108.66)];
+const results = weekResults(playoff);
+assert.deepEqual(results.finals.map(f => [f.matchup, f.winner, f.loser]), [[1, 7, 1], [2, 4, 2], [4, 9, 6], [5, 8, 3]]);
+assert.deepEqual(results.byes, [{ rosterId: 5, points: 108.78 }, { rosterId: 10, points: 108.66 }]);
+assert.deepEqual(weekResults(playoff.map(m => ({ ...m, matchup_id: null }))).finals, []); // a bracket not drawn yet has no games
+// The table counts regular-season weeks only, and a week without an opponent adds points but no result.
+const regular = [[scored(1, 1, 100), scored(2, 1, 90), scored(3, null, 80)], [scored(1, 1, 50), scored(3, 1, 60), scored(2, null, 70)]];
+const seeds = [{ rosterId: 1, wins: 1, losses: 1, ties: 0, pf: 150, pa: 150 }, { rosterId: 3, wins: 1, losses: 0, ties: 0, pf: 140, pa: 50 }, { rosterId: 2, wins: 0, losses: 1, ties: 0, pf: 160, pa: 100 }];
+assert.deepEqual(regularSeasonTable(regular, [1, 2, 3], 3), seeds);
+assert.deepEqual(regularSeasonTable([...regular, playoff], [1, 2, 3], 3), seeds);
+// Every frozen week: numbered games only, each team in one game or on a bye, stories on games that happened, and no playoff results in the table.
+const frozen = readdirSync(new URL("../lib/weeks/", import.meta.url)).filter(f => /^\d+\.json$/.test(f))
+  .map(f => JSON.parse(readFileSync(new URL(`../lib/weeks/${f}`, import.meta.url), "utf8"))).sort((x, y) => x.week - y.week);
+for (const w of frozen) {
+  assert.ok(w.finals.every(f => Number.isInteger(f.matchup)), `Week ${w.week}: a final without a matchup`);
+  const ids = [...w.finals.flatMap(f => [f.winner, f.loser]), ...(w.byes ?? []).map(b => b.rosterId)];
+  assert.equal(new Set(ids).size, ids.length, `Week ${w.week}: a team appears twice`);
+  assert.ok((w.recap?.featured ?? []).every(f => w.finals.some(g => g.matchup === f.matchup)), `Week ${w.week}: a story without a game`);
+  assert.ok(w.standings.every(t => t.wins + t.losses + t.ties <= 14), `Week ${w.week}: a playoff result in the regular-season table`);
+}
 
 // Blurb parser: the real formats from the Week 1 and Week 2 blurbs.
 assert.deepEqual(splitHook("CODY’S BALL KNOWLEDGE ISN’T ENOUGH. 151.04 points, and more"), { hook: "CODY’S BALL KNOWLEDGE ISN’T ENOUGH.", body: "151.04 points, and more" });

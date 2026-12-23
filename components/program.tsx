@@ -10,6 +10,9 @@ import { LEAGUE_ID } from "@/lib/sleeper";
 import type { Snapshot } from "@/lib/weeks";
 
 export const PLAYOFF_TEAMS = 6; // Sleeper settings.playoff_teams
+const PLAYOFF_START = 15; // Sleeper settings.playoff_week_start
+/** From here on the standings are the finished regular season: playoff results never move them. */
+export const isPostseason = (week: number) => week >= PLAYOFF_START;
 
 type Names = Record<string, { name: string }>;
 type Href = (rosterId: number) => string | undefined;
@@ -36,6 +39,7 @@ const OVAL_COPY: Record<string, string> = {
 // Covers shown whole and big in a square-cornered frame instead of the oval, for posters lettered edge to edge.
 const SQUARE_COVER = new Set([
   "/assets/week-14.webp", // the six-panel "Choose your fighter" playoff poster
+  "/assets/week-15.webp", // the WrestleMania XV / Ass-Star Weekend double bill, in full color
 ]);
 
 export function Cover({ items, meme, children }: { items: ReactNode[]; meme?: Meme | null; children: ReactNode }) {
@@ -43,7 +47,7 @@ export function Cover({ items, meme, children }: { items: ReactNode[]; meme?: Me
     <p className="topline">{items.map((t, i) => <span key={i}>{i > 0 && <i aria-hidden="true">★</i>}{t}</span>)}</p>
     {meme?.src && SQUARE_COVER.has(meme.src)
       ? <div className="vignette poster">
-        {/* eslint-disable-next-line @next/next/no-img-element -- static duotone, same as the story's */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- static poster, same file as the story's */}
         <img src={meme.src} alt={meme.alt ?? meme.caption} width={meme.width} height={meme.height} fetchPriority="high" />
       </div>
       : meme
@@ -86,30 +90,50 @@ function Stamp({ title = "Reaction photo" }: { title?: string }) {
   return <span className="stamp" aria-hidden="true" title={title} />;
 }
 
+// The Court, home page only. The throne and the watchman belong to the rank on show, never to a manager.
+function CourtMark({ rank, teams }: { rank: number; teams: number }) {
+  const [src, alt] = rank === 1 ? ["/assets/court/throne-24.png", "On the throne"]
+    : rank === 10 && teams === 10 ? ["/assets/court/watchman-24.png", "On the night’s watch"] : [];
+  // eslint-disable-next-line @next/next/no-img-element -- a 24px ornament; next/image adds nothing here
+  return src ? <img className="mark" src={src} alt={alt} width={24} height={24} /> : null;
+}
+
+function Wall() {
+  return <li className="wall">
+    {/* eslint-disable-next-line @next/next/no-img-element -- small static engraving */}
+    <img src="/assets/court/wall.webp" alt="" width={720} height={72} />
+    <span>The Wall · Playoff line</span>
+  </li>;
+}
+
+// Offices of the realm, by dynasty rank.
+const OFFICES = ["Sovereign", "Hand of the King", "Master of Coin", "Master of Whisperers", "Master of Laws", "Grand Maester", "Hedge Knight", "Sellsword", "Flea Bottom Regular", "Watchman of the Night"];
+
 export function LiveStandings({ rows, names, before, href }: { rows: LiveRow[]; names: Names; before: Map<number, number>; href: Href }) {
-  return <ol className="live">{rows.map((r, i) => {
+  return <ol className="live">{rows.flatMap((r, i) => {
     const w = r.week;
     const opp = w?.opponent ? names[w.opponent]?.name : null;
-    return <li key={r.rosterId} className={i + 1 === PLAYOFF_TEAMS ? "cut" : undefined}>
-      <span className="n">{i + 1}</span>
+    return [<li key={r.rosterId}>
+      <span className="n">{i + 1}<CourtMark rank={i + 1} teams={rows.length} /></span>
       <Move by={moved(before, r.rosterId, i + 1)} since="kickoff" />
       <Name id={r.rosterId} names={names} href={href} />
       <p className="rec"><b>{record(r)}{r.projected && <>
         <span className="to" aria-hidden="true"> → </span><span className="sr-only">, {w?.state === "final" ? "now" : "projected"} </span>{record(r.projected)}
       </>}</b>{pts(r.pf)} pts</p>
       {w && <p className="wk" data-state={w.state}>{
-        w.state === "final" ? <>{w.winProb > 0.5 ? "Won" : w.winProb < 0.5 ? "Lost" : "Tied"} {pts(w.points)}–{pts(w.oppPoints)} vs {opp}</>
+        w.opponent == null ? (w.state === "pre" ? <>No matchup set · proj {w.projected.toFixed(1)}</> : <>No opponent · {pts(w.points)} pts</>)
+        : w.state === "final" ? <>{w.winProb > 0.5 ? "Won" : w.winProb < 0.5 ? "Lost" : "Tied"} {pts(w.points)}–{pts(w.oppPoints)} vs {opp}</>
         : w.state === "live" ? <>{pts(w.points)} · proj {w.projected.toFixed(1)} vs {opp} · <b>{pct(w.winProb)}</b></>
-        : <>vs {opp ?? "bye"} · proj {w.projected.toFixed(1)} · <b>{pct(w.winProb)}</b> to win</>
+        : <>vs {opp} · proj {w.projected.toFixed(1)} · <b>{pct(w.winProb)}</b> to win</>
       }</p>}
       {r.busts.length > 0 && <p className="bust">{r.busts.map(b => <span key={b.name}><Stamp />{b.name} {pts(b.points)}</span>)}</p>}
-    </li>;
+    </li>, ...(i + 1 === PLAYOFF_TEAMS && rows.length > PLAYOFF_TEAMS ? [<Wall key="wall" />] : [])];
   })}</ol>;
 }
 
 export function StandingsTable({ snap, href }: { snap: Snapshot; href?: Href }) {
   return <table className="table">
-    <caption className="sr-only">Standings after week {snap.week}</caption>
+    <caption className="sr-only">{isPostseason(snap.week) ? "Final regular-season standings" : `Standings after week ${snap.week}`}</caption>
     <thead><tr><th scope="col">Pos.</th><th scope="col">Club</th><th scope="col">W</th><th scope="col">L</th><th scope="col">For</th><th scope="col">Agst.</th></tr></thead>
     <tbody>{snap.standings.flatMap((s, i) => [
       <tr key={s.rosterId}><td>{i + 1}</td><td><Name id={s.rosterId} names={snap.teams} href={href} /></td><td>{s.wins}</td><td>{s.losses}</td><td>{pts(s.pf)}</td><td>{pts(s.pa)}</td></tr>,
@@ -118,13 +142,14 @@ export function StandingsTable({ snap, href }: { snap: Snapshot; href?: Href }) 
   </table>;
 }
 
-export function DynastyList({ rows, names, before, href, notes }: { rows: DynastyRow[]; names: Names; before?: Map<number, number>; href?: Href; notes?: Map<number, Note> }) {
+export function DynastyList({ rows, names, before, href, notes, offices }: { rows: DynastyRow[]; names: Names; before?: Map<number, number>; href?: Href; notes?: Map<number, Note>; offices?: boolean }) {
   return <ol className="dynasty">{rows.map((d, i) => {
     const hurt = d.hurt.find(h => h.status === "IR" && h.rank <= 100);
     return <li key={d.rosterId}>
     <span className="n">{i + 1}</span>
     <div>
       <div className="head"><span className="who"><Name id={d.rosterId} names={names} href={href} />{hurt && <Stamp title={`${hurt.name} is on IR`} />}</span><Move by={moved(before, d.rosterId, i + 1)} /></div>
+      {offices && OFFICES[i] && <p className="office">{OFFICES[i]}</p>}
       <p className="val"><b>{Math.round(d.score)}</b>power · {d.record} · on pace for {d.projectedWins.toFixed(1)} wins</p>
       <p className="val">Value {thousands(d.total)} · picks {thousands(d.picks)}{d.age ? ` · average age ${d.age.toFixed(1)}` : ""}</p>
       <p className="assets">{d.top.map(t => t.name).join(" · ")}</p>
@@ -143,8 +168,13 @@ function Press({ meme }: { meme: Meme }) {
   </figure>;
 }
 
+// Story copy as written: a blank line starts a new paragraph, a single line break stays a line break.
+function Story({ text }: { text: string }) {
+  return <div className="body">{text.split(/\n{2,}/).map((p, i) => <p key={i}><Ink text={p} /></p>)}</div>;
+}
+
 export function Recap({ snap }: { snap: Snapshot }) {
-  const { recap } = snap;
+  const { recap, leagueNote } = snap;
   if (!recap) return null;
   const game = (m: number) => snap.finals.find(f => f.matchup === m)!;
   const memeOn = (m: number) => !!recap.meme && [game(m).winner, game(m).loser].includes(recap.meme.rosterId);
@@ -160,12 +190,17 @@ export function Recap({ snap }: { snap: Snapshot }) {
           <div className="l"><Name id={g.loser} names={snap.teams} /><strong>{pts(g.loserPoints)}</strong></div>
         </div>
         {f.hook && <h3><Ink text={f.hook} /></h3>}
-        {f.body && <p className="body"><Ink text={f.body} /></p>}
+        {f.body && <Story text={f.body} />}
         <ul className="receipts" aria-label="Receipts">{f.receipts.map(r => <li key={r.label}><span>{r.label}</span><i /><b>{r.value}</b></li>)}</ul>
         {memeOn(f.matchup) && <Press meme={recap.meme!} />}
       </article>;
     })}
     {recap.meme && !recap.featured.some(f => memeOn(f.matchup)) && <Press meme={recap.meme} />}
+    {/* No matchup, so no score box, and no data-track-story: Tuesday's report only knows week-N-game-M stories. */}
+    {leagueNote && <article className="card league-note" id="league-note">
+      <h3><Ink text={leagueNote.hook} /></h3>
+      <Story text={leagueNote.body} />
+    </article>}
   </section>;
 }
 
@@ -176,6 +211,10 @@ export function Finals({ snap }: { snap: Snapshot }) {
       <span>{snap.teams[f.winner].name} <b>{pts(f.winnerPoints)}</b></span>
       <span className="l">{snap.teams[f.loser].name} <b>{pts(f.loserPoints)}</b></span>
     </li>)}</ol>
+    {!!snap.byes?.length && <>
+      <h3 className="byes">Byes · no opponent</h3>
+      <ul className="finals">{snap.byes.map(b => <li key={b.rosterId}><span>{snap.teams[b.rosterId].name} <b>{pts(b.points)}</b></span></li>)}</ul>
+    </>}
   </section>;
 }
 

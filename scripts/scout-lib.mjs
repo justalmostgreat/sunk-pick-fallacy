@@ -1,6 +1,7 @@
 // The scout: rank a finished week's games by how much the group chat will care, with receipts for each game.
 // Plain rules for now; Jev (TypeSafe, via Cloudflare) replaces interest() once there's a token.
 import { feeds, teamName } from "../lib/sleeper.ts";
+import { weekResults } from "../lib/finals.ts";
 import { score } from "../lib/live.ts";
 import { firstNames } from "../lib/managers.ts";
 
@@ -59,10 +60,10 @@ export async function scout(week) {
   };
 
   const receipt = (p, text) => ({ label: text ?? `${p.name}${p.pick ? `, pick ${p.pick}` : ""}`, value: f2(p.pts) });
-  const ranked = [...new Set(games.map(m => m.matchup_id))]
-    .map(id => {
-      const [w, l] = games.filter(m => m.matchup_id === id).map(m => sides.get(m.roster_id)).sort((a, b) => b.points - a.points);
-      const g = { matchup: id, w, l, margin: w.points - l.points };
+  const ranked = weekResults(games).finals
+    .map(({ matchup, winner, loser }) => {
+      const w = sides.get(winner), l = sides.get(loser);
+      const g = { matchup, w, l, margin: w.points - l.points };
       return { ...g, ...interest(g), receipts: [receipt(w.top), receipt(l.miss), l.crime ? receipt(l.crime.bench, `${l.crime.bench.name} on the bench`) : receipt(l.top)] };
     })
     .sort((a, b) => b.s - a.s);

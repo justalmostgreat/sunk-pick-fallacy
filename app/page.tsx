@@ -1,4 +1,4 @@
-import { BackIssues, Cover, DynastyList, Finals, Footer, LiveStandings, Recap, StandingsTable } from "@/components/program";
+import { BackIssues, Cover, DynastyList, Finals, Footer, LiveStandings, Recap, StandingsTable, isPostseason } from "@/components/program";
 import { LiveRefresh } from "@/components/live-refresh";
 import { Price } from "@/components/price";
 import { scoutNotes } from "@/lib/insights";
@@ -53,17 +53,17 @@ export default async function Home() {
     return recap === last && last.recap?.featured.some(x => x.matchup === f.matchup) ? `#game-${f.matchup}` : `#final-${f.matchup}`;
   };
 
-  return <div className="program">
+  return <div className="program court">
     <LiveRefresh seconds={live?.gamesLive ? 120 : 1800} />
     <Cover items={["Official program", `Week ${live?.week ?? last.week + 1}`, <Price key="price" seed={seed} />]} meme={recap?.recap?.cover === "meme" ? recap.recap.meme : null}>
       <b>{live?.gamesLive ? "Games in progress" : "The league, as of now"}</b>
-      <span>{live ? `${live.gamesLive ? `${live.gamesLive} ${live.gamesLive > 1 ? "games" : "game"} live · ` : ""}Updated ${stamp(new Date())}` : `Sleeper isn’t answering — showing the Week ${last.week} final table`}</span>
+      <span>{live ? `${live.gamesLive ? `${live.gamesLive} ${live.gamesLive > 1 ? "games" : "game"} live · ` : ""}Updated ${stamp(new Date())}` : `Sleeper isn’t answering — showing the ${isPostseason(last.week) ? "final regular-season" : `Week ${last.week} final`} table`}</span>
     </Cover>
 
     <main>
       <section aria-labelledby="standings" data-track-section="standings">
         <h2 className="shead" id="standings">Live standings</h2>
-        <p className="sub">{live ? `${live.countWeek ? `Week ${live.week} games count once they kick off, going to the favorite` : `After Week ${live.week}`} · moves are since kickoff` : `After Week ${last.week}`}</p>
+        <p className="sub">{live ? `${live.countWeek ? `Week ${live.week} games count once they kick off, going to the favorite` : `After Week ${live.week}`} · moves are since kickoff` : isPostseason(last.week) ? "Final regular season" : `After Week ${last.week}`}</p>
         {live
           ? <LiveStandings rows={live.rows} names={names} before={live.kickoff} href={href} />
           : <StandingsTable snap={last} href={href} />}
@@ -73,7 +73,7 @@ export default async function Home() {
         <h2 className="shead" id="dynasty">Dynasty power rankings</h2>
         <p className="sub">Which teams are set up as a true dynasty{live?.dynasty ? "" : ` · as of Week ${last.week}`}</p>
         <DynastyList rows={dynasty} names={names} before={last.dynasty ? rankOf(last.dynasty.map(d => d.rosterId)) : undefined} href={href}
-          notes={scoutNotes({ weeks, dynasty, first: firstNames, live: live?.rows, seed })} />
+          notes={scoutNotes({ weeks, dynasty, first: firstNames, live: live?.rows, seed })} offices />
       </section>}
 
       {recap && <Recap snap={recap} />}
