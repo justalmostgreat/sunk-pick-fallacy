@@ -1453,7 +1453,101 @@
       "rosterId": 8,
       "ownerId": 8,
       "weekly": [
-        155.82
+        {
+          "week": 15,
+          "points": 155.82,
+          "actual": 152.7,
+          "lineup": [
+            {
+              "slot": "QB",
+              "id": "11560",
+              "name": "Caleb Williams",
+              "position": "QB",
+              "points": 32.04,
+              "started": true
+            },
+            {
+              "slot": "RB",
+              "id": "12481",
+              "name": "Cam Skattebo",
+              "position": "RB",
+              "points": 18.7,
+              "started": true
+            },
+            {
+              "slot": "RB",
+              "id": "8150",
+              "name": "Kyren Williams",
+              "position": "RB",
+              "points": 12.4,
+              "started": true
+            },
+            {
+              "slot": "WR",
+              "id": "12519",
+              "name": "Luther Burden III",
+              "position": "WR",
+              "points": 18.2,
+              "started": true
+            },
+            {
+              "slot": "WR",
+              "id": "11625",
+              "name": "Adonai Mitchell",
+              "position": "WR",
+              "points": 5.9,
+              "started": false
+            },
+            {
+              "slot": "WR",
+              "id": "13298",
+              "name": "KC Concepcion Jr.",
+              "position": "WR",
+              "points": 4.6,
+              "started": true
+            },
+            {
+              "slot": "TE",
+              "id": "5844",
+              "name": "T.J. Hockenson",
+              "position": "TE",
+              "points": 15.2,
+              "started": true
+            },
+            {
+              "slot": "FLEX",
+              "id": "8138",
+              "name": "James Cook III",
+              "position": "RB",
+              "points": 11.5,
+              "started": true
+            },
+            {
+              "slot": "FLEX",
+              "id": "1466",
+              "name": "Travis Kelce",
+              "position": "TE",
+              "points": 11.2,
+              "started": true
+            },
+            {
+              "slot": "FLEX",
+              "id": "4199",
+              "name": "Aaron Jones Sr.",
+              "position": "RB",
+              "points": 7.3,
+              "started": true
+            },
+            {
+              "slot": "SUPER_FLEX",
+              "id": "1166",
+              "name": "Kirk Cousins",
+              "position": "QB",
+              "points": 18.78,
+              "started": false
+            }
+          ]
+        }
       ],
       "total": 155.82,
       "pick": 1
@@ -1462,7 +1556,101 @@
       "rosterId": 3,
       "ownerId": 3,
       "weekly": [
-        162.38
+        {
+          "week": 15,
+          "points": 162.38,
+          "actual": 148.44,
+          "lineup": [
+            {
+              "slot": "QB",
+              "id": "11563",
+              "name": "Bo Nix",
+              "position": "QB",
+              "points": 21.04,
+              "started": true
+            },
+            {
+              "slot": "RB",
+              "id": "12527",
+              "name": "Ashton Jeanty",
+              "position": "RB",
+              "points": 20.5,
+              "started": true
+            },
+            {
+              "slot": "RB",
+              "id": "13345",
+              "name": "Jonah Coleman",
+              "position": "RB",
+              "points": 16.2,
+              "started": true
+            },
+            {
+              "slot": "WR",
+              "id": "6794",
+              "name": "Justin Jefferson",
+              "position": "WR",
+              "points": 15.4,
+              "started": true
+            },
+            {
+              "slot": "WR",
+              "id": "9488",
+              "name": "Jaxon Smith-Njigba",
+              "position": "WR",
+              "points": 15,
+              "started": true
+            },
+            {
+              "slot": "WR",
+              "id": "12718",
+              "name": "Konata Mumpfield",
+              "position": "WR",
+              "points": 13.9,
+              "started": true
+            },
+            {
+              "slot": "TE",
+              "id": "12502",
+              "name": "Gunnar Helm",
+              "position": "TE",
+              "points": 15.6,
+              "started": true
+            },
+            {
+              "slot": "FLEX",
+              "id": "11628",
+              "name": "Marvin Harrison Jr.",
+              "position": "WR",
+              "points": 13.8,
+              "started": true
+            },
+            {
+              "slot": "FLEX",
+              "id": "11435",
+              "name": "Emanuel Wilson",
+              "position": "RB",
+              "points": 10.1,
+              "started": false
+            },
+            {
+              "slot": "FLEX",
+              "id": "13293",
+              "name": "Ja'Kobi Lane",
+              "position": "WR",
+              "points": 8.3,
+              "started": false
+            },
+            {
+              "slot": "SUPER_FLEX",
+              "id": "13272",
+              "name": "Carson Beck",
+              "position": "QB",
+              "points": 12.54,
+              "started": false
+            }
+          ]
+        }
       ],
       "total": 162.38,
       "pick": 2
@@ -1471,7 +1659,101 @@
       "rosterId": 9,
       "ownerId": 9,
       "weekly": [
-        165.52
+        {
+          "week": 15,
+          "points": 165.52,
+          "actual": 142.72,
+          "lineup": [
+            {
+              "slot": "QB",
+              "id": "4984",
+              "name": "Josh Allen",
+              "position": "QB",
+              "points": 32.54,
+              "started": true
+            },
+            {
+              "slot": "RB",
+              "id": "6790",
+              "name": "D'Andre Swift",
+              "position": "RB",
+              "points": 14.5,
+              "started": true
+            },
+            {
+              "slot": "RB",
+              "id": "3198",
+              "name": "Derrick Henry",
+              "position": "RB",
+              "points": 11.9,
+              "started": true
+            },
+            {
+              "slot": "WR",
+              "id": "11632",
+              "name": "Malik Nabers",
+              "position": "WR",
+              "points": 18.4,
+              "started": true
+            },
+            {
+              "slot": "WR",
+              "id": "11627",
+              "name": "Troy Franklin",
+              "position": "WR",
+              "points": 12.6,
+              "started": false
+            },
+            {
+              "slot": "WR",
+              "id": "13338",
+              "name": "Kevin Coleman Jr.",
+              "position": "WR",
+              "points": 11.3,
+              "started": false
+            },
+            {
+              "slot": "TE",
+              "id": "3214",
+              "name": "Hunter Henry",
+              "position": "TE",
+              "points": 15,
+              "started": true
+            },
+            {
+              "slot": "FLEX",
+              "id": "13330",
+              "name": "Kenyon Sadiq",
+              "position": "TE",
+              "points": 14.8,
+              "started": false
+            },
+            {
+              "slot": "FLEX",
+              "id": "7002",
+              "name": "Juwan Johnson",
+              "position": "TE",
+              "points": 11.5,
+              "started": true
+            },
+            {
+              "slot": "FLEX",
+              "id": "9754",
+              "name": "Quentin Johnston",
+              "position": "WR",
+              "points": 9.2,
+              "started": true
+            },
+            {
+              "slot": "SUPER_FLEX",
+              "id": "11566",
+              "name": "Jayden Daniels",
+              "position": "QB",
+              "points": 13.78,
+              "started": true
+            }
+          ]
+        }
       ],
       "total": 165.52,
       "pick": 3
@@ -1480,7 +1762,101 @@
       "rosterId": 6,
       "ownerId": 6,
       "weekly": [
-        186.06
+        {
+          "week": 15,
+          "points": 186.06,
+          "actual": 134.98,
+          "lineup": [
+            {
+              "slot": "QB",
+              "id": "9228",
+              "name": "Bryce Young",
+              "position": "QB",
+              "points": 30.5,
+              "started": true
+            },
+            {
+              "slot": "RB",
+              "id": "4034",
+              "name": "Christian McCaffrey",
+              "position": "RB",
+              "points": 24.7,
+              "started": true
+            },
+            {
+              "slot": "RB",
+              "id": "11576",
+              "name": "Braelon Allen",
+              "position": "RB",
+              "points": 19.1,
+              "started": false
+            },
+            {
+              "slot": "WR",
+              "id": "2216",
+              "name": "Mike Evans",
+              "position": "WR",
+              "points": 13.1,
+              "started": true
+            },
+            {
+              "slot": "WR",
+              "id": "5846",
+              "name": "DK Metcalf",
+              "position": "WR",
+              "points": 9.7,
+              "started": true
+            },
+            {
+              "slot": "WR",
+              "id": "12547",
+              "name": "Kyle Williams",
+              "position": "WR",
+              "points": 2.8,
+              "started": false
+            },
+            {
+              "slot": "TE",
+              "id": "6865",
+              "name": "Colby Parkinson",
+              "position": "TE",
+              "points": 15.1,
+              "started": false
+            },
+            {
+              "slot": "FLEX",
+              "id": "5967",
+              "name": "Tony Pollard",
+              "position": "RB",
+              "points": 16.8,
+              "started": true
+            },
+            {
+              "slot": "FLEX",
+              "id": "12498",
+              "name": "Mason Taylor",
+              "position": "TE",
+              "points": 13.7,
+              "started": false
+            },
+            {
+              "slot": "FLEX",
+              "id": "11655",
+              "name": "Tyrone Tracy Jr.",
+              "position": "RB",
+              "points": 12.6,
+              "started": false
+            },
+            {
+              "slot": "SUPER_FLEX",
+              "id": "13269",
+              "name": "Fernando Mendoza",
+              "position": "QB",
+              "points": 27.96,
+              "started": false
+            }
+          ]
+        }
       ],
       "total": 186.06,
       "pick": 4
