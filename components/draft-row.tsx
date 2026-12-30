@@ -7,7 +7,7 @@ import type { DraftEntry } from "@/lib/weeks";
 type Week = DraftEntry["weekly"][number];
 const pts = (n: number) => n.toFixed(2);
 
-function Lineup({ week, points, actual, lineup }: Week) {
+export function MaxLineup({ week, points, actual, lineup }: Week) {
   const gain = actual == null ? null : points - actual;
   return <div className="max-lineup">
     <div className="lineup-title"><span>Week {week} · Max PF lineup</span><strong>{pts(points)}</strong></div>
@@ -64,7 +64,7 @@ export function DraftRow({ entry, coach, owner, gap, weeks }: {
       <td colSpan={weeks.length + 4}><div>{weekly.map(w => score(w, true))}</div></td>
     </tr>}
     <tr className="lineup-row" id={panel} hidden={!selected}>
-      <td colSpan={weeks.length + 4}>{selected && <Lineup {...selected} />}</td>
+      <td colSpan={weeks.length + 4}>{selected && <MaxLineup {...selected} />}</td>
     </tr>
   </>;
 }

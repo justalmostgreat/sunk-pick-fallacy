@@ -618,67 +618,61 @@
     }
   },
   "recap": {
-    "headline": "Week 16 recap",
+    "headline": "WEEK 16 RECAP 🚨 BYE WEEK FRAUDS The 1 and 2 seeds are playing each other next week just like we all predicted.\n\nFor third fucking place lmaoooo",
     "featured": [
       {
-        "matchup": 3,
-        "hook": "",
-        "body": "",
+        "matchup": 1,
+        "hook": "DNP (CODY GET YOUR BREAD UP) 🖐️",
+        "body": "How the fck do you win all five waiver claims, start none of them and still win your matchup?\n\nCody bid $31 on Audric Estime. Mateo bid $100. Estime put up 22.20 on Mateo’s bench. More than anybody he actually started.\n\nIf Cody got him and starts him over Josh Williams, Cody’s in the chip.\n\nLast week The Schedule beat me with a running back I gave him. This week he beat Cody with a running back he sat on the bench 😭",
         "receipts": [
           {
-            "label": "Isaiah Likely, pick 12.04",
-            "value": "22.60"
+            "label": "Audric Estime on Mateo’s bench",
+            "value": "22.20"
           },
           {
-            "label": "Parker Washington, pick 10.05",
-            "value": "0.90"
+            "label": "Josh Williams in Cody’s lineup",
+            "value": "0.50"
           },
           {
-            "label": "George Pickens on the bench",
-            "value": "26.30"
+            "label": "Cody’s margin if Estime replaced Williams",
+            "value": "+8.50"
           }
         ]
       },
       {
-        "matchup": 5,
-        "hook": "",
-        "body": "",
+        "matchup": 2,
+        "hook": "THE LAST SAMURAI HAS FALLEN ⚔️",
+        "body": "In Week 6, Jit is 1–4 and scores 111.48. That loses to every other team in the league that week. He’s playing Jorge. Jorge scores 87.50 😭\n\nThat win starts a 10–1 run, and it runs right back into Jorge in the semis. Jit wins 120.30–90.24.\n\nJorge’s two lowest scores of the season? Both against Jit. The rest of the league gets the samurai. Jit gets Pipsqueak 💀\n\nFrom 1–4 to the chip. What a run, 10-1. But don't forget the single blemish in the 10-1 is The Schedule himself. 👀",
         "receipts": [
           {
-            "label": "Joe Burrow, pick 3.05",
-            "value": "21.48"
+            "label": "Jit vs. Jorge in Week 6",
+            "value": "111.48–87.50"
           },
           {
-            "label": "Trevor Lawrence, pick 5.01",
-            "value": "13.64"
+            "label": "Jit’s Week 6 all-play record",
+            "value": "1–8"
           },
           {
-            "label": "Konata Mumpfield on the bench",
-            "value": "10.30"
-          }
-        ]
-      },
-      {
-        "matchup": 4,
-        "hook": "",
-        "body": "",
-        "receipts": [
-          {
-            "label": "Josh Allen, pick 1.03",
-            "value": "26.14"
-          },
-          {
-            "label": "Caleb Williams, pick 2.02",
-            "value": "7.40"
-          },
-          {
-            "label": "Calvin Ridley on the bench",
-            "value": "13.10"
+            "label": "Jit vs. Mateo in Week 12",
+            "value": "145.34–155.44"
           }
         ]
       }
     ],
-    "meme": null
+    "meme": {
+      "rosterId": 7,
+      "caption": "Grand Theft Bye. Both men are still at large.",
+      "src": "/assets/week-16.webp",
+      "alt": "Grand Theft Bye. Mateo and Jit laugh in orange jumpsuits, handcuffed together under five wanted stars. Cody’s angry orange cat sprawls across Mateo’s head and Jit wears Jorge’s horned samurai helmet. Their mugshot boards read Mateo, #4 seed, 127.00 and Jit, #3 seed, 120.30. Both men are still at large.",
+      "width": 1024,
+      "height": 1536
+    },
+    "cover": "meme"
+  },
+  "leagueNote": {
+    "hook": "OFFICIAL STATEMENT FROM THE COMMISH 🔍",
+    "body": "Pranav’s lead in the race for 1.01 went from 6.56 over Adi to 31.92 over Arjun with one week left.\n\nThen I see his two highest scorers, Kirk Cousins and Calvin Ridley, sitting on his bench. So naturally I gotta look into this shit.\n\nWe use Max PF for the draft order so you get credit for your best possible lineup. Pranav’s best possible lineup still loses to Arjun by 8.28.\n\nI’m officially clearing Pranav of all tanking allegations. This is 100% organic ass 😭 just like his chargers",
+    "lineupRosterId": 8
   },
   "scout": {
     "1": [
