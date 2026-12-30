@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { DraftRow } from "@/components/draft-row";
+import { DraftRow, MaxLineup } from "@/components/draft-row";
 import { Ink } from "@/components/ink";
 import { AnalyticsSettingsButton } from "@/components/site-analytics";
 import type { DynastyRow } from "@/lib/dynasty";
@@ -41,6 +41,7 @@ const OVAL_COPY: Record<string, string> = {
 const SQUARE_COVER = new Set([
   "/assets/week-14.webp", // the six-panel "Choose your fighter" playoff poster
   "/assets/week-15.webp", // the WrestleMania XV / Ass-Star Weekend double bill, in full color
+  "/assets/week-16.webp", // Grand Theft Bye
 ]);
 
 export function Cover({ items, meme, children }: { items: ReactNode[]; meme?: Meme | null; children: ReactNode }) {
@@ -163,7 +164,7 @@ export function DraftOrder({ snap }: { snap: Snapshot }) {
       <tbody>{rows.map(r => <DraftRow key={r.rosterId} entry={r} weeks={weeks} coach={coach(r.rosterId)}
         owner={r.ownerId === r.rosterId ? undefined : coach(r.ownerId)} gap={r.total - rows[0].total} />)}</tbody>
     </table>
-    <p className="sub">Lowest Max PF in Weeks <span>15–17</span> picks first. Each week’s best legal lineup can include bench and taxi players.</p>
+    <p className="sub">Lowest Max PF in Weeks <span>15–17</span> picks first. Select a weekly score to see the best legal lineup, including bench and taxi players.</p>
     {draw && <p className="sub">If Max PF and regular-season record are still tied after Week 17, the commissioner draws for those picks.</p>}
   </section>;
 }
@@ -202,6 +203,8 @@ function Story({ text }: { text: string }) {
 export function Recap({ snap }: { snap: Snapshot }) {
   const { recap, leagueNote } = snap;
   if (!recap) return null;
+  const entry = snap.draftOrder?.find(r => r.rosterId === leagueNote?.lineupRosterId);
+  const lineup = entry?.weekly.find(w => w.week === snap.week);
   const game = (m: number) => snap.finals.find(f => f.matchup === m)!;
   const memeOn = (m: number) => !!recap.meme && [game(m).winner, game(m).loser].includes(recap.meme.rosterId);
   return <section className="notes" aria-labelledby={`recap-${snap.week}`} data-track-section="recap" data-track-week={snap.week}>
@@ -226,6 +229,10 @@ export function Recap({ snap }: { snap: Snapshot }) {
     {leagueNote && <article className="card league-note" id="league-note">
       <h3><Ink text={leagueNote.hook} /></h3>
       <Story text={leagueNote.body} />
+      {entry && lineup && <details className="note-lineup">
+        <summary>{firstNames[entry.rosterId] ?? snap.teams[entry.rosterId].name}’s Week {lineup.week} Max PF lineup · {pts(lineup.points)}</summary>
+        <MaxLineup {...lineup} />
+      </details>}
     </article>}
   </section>;
 }

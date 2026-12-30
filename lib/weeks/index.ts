@@ -49,7 +49,7 @@ export type Snapshot = {
   dynasty: DynastyRow[] | null;
   mvp?: Record<string, { name: string; points: number }>; // each team's top-scoring starter that week
   recap: Recap | null;
-  leagueNote?: { hook: string; body: string } | null; // a closing story about the league, not a game; outside recap so a new blurb leaves it alone
+  leagueNote?: { hook: string; body: string; lineupRosterId?: number } | null; // optional Max PF lineup from this week's draft board
   scout?: Record<string, Candidate[]> | null; // the season-long scout's notes, by roster id (the latest week only)
 };
 

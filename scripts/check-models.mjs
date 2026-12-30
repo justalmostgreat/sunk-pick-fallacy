@@ -316,6 +316,10 @@ for (const w of frozen) {
   const ids = [...w.finals.flatMap(f => [f.winner, f.loser]), ...(w.byes ?? []).map(b => b.rosterId)];
   assert.equal(new Set(ids).size, ids.length, `Week ${w.week}: a team appears twice`);
   assert.ok((w.recap?.featured ?? []).every(f => w.finals.some(g => g.matchup === f.matchup)), `Week ${w.week}: a story without a game`);
+  if (w.leagueNote?.lineupRosterId != null) {
+    const entry = w.draftOrder?.find(r => r.rosterId === w.leagueNote.lineupRosterId);
+    assert.ok(entry?.weekly.some(s => s.week === w.week), `Week ${w.week}: league note missing its Max PF lineup`);
+  }
   assert.ok(w.standings.every(t => t.wins + t.losses + t.ties <= 14), `Week ${w.week}: a playoff result in the regular-season table`);
   const games = Math.min(w.week, 14);
   for (const c of Object.values(w.scout ?? {}).flat()) assert.ok(records(c.text).every(n => n === games), `Week ${w.week}: not a ${games}-game record in "${c.text}"`);
