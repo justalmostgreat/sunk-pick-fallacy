@@ -1,0 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=Manufacturing+Consent&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English+SC&family=Noto+Emoji:wght@400..600&display=swap");
+body:has(.scroll-look) { background: #241811; }
+body:has(.scroll-look)::after { display: none; }
+.scroll-look {
+  --ink: #2a1c12; --red: #a3261f; --blue: #2c5468; --faint: #6e5539; --line: rgb(42 28 18 / .32); --paper: #e9dcc1;
+  --ground: var(--paper); --deep: #dfcfae; --cream: var(--ink); --cream-2: var(--faint); --hair: var(--line); --crimson: var(--red); --bone: #f3e9d2;
+  --f-goth: "Manufacturing Consent", "Noto Emoji", serif; --f-display: "IM Fell DW Pica", "Noto Emoji", Georgia, serif; --f-text: "IM Fell DW Pica", "Noto Emoji", Georgia, serif;
+  color: var(--ink); font: 400 19px/1.42 var(--f-text); overflow: hidden; font-variant-emoji: text;
+  a { color: inherit; text-decoration: none; }
+  .vellum { position: relative; display: flow-root; background: #e9dcc1 url(/looks/paper.webp); max-width: 1160px; margin: 0 auto; }
+  .rod { display: block; position: relative; z-index: 2; height: 50px; margin: 0 -14px; background: url(/looks/rod.webp) 50% 50% / 100% 100% no-repeat; } .foot-rod { transform: scaleY(-1); }
+  h2 { margin: 0; font: 400 clamp(45px, 12.6vw, 78px)/.96 var(--f-goth); text-align: center; text-wrap: balance; }
+  .sub { margin: 9px 0 0; text-align: center; font: italic 400 19px/1.3 var(--f-text); color: var(--faint); }
+  main > section, main > nav { max-width: 760px; margin: 84px auto 0; padding: 0 22px; }
+  .name { display: block; } .name b { display: block; font: 400 27.5px/1.04 var(--f-display); letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; } .name small { font: italic 400 18px/1.2 var(--f-text); color: var(--faint); } .name small a { text-decoration: none; }
+
+  header { padding: 22px 18px 0; text-align: center; } .top { margin: 0; font: italic 400 18px/1.35 var(--f-text); letter-spacing: 0; text-transform: none; color: var(--ink); } .price { min-width: 0; } .price::after { display: none; }
+  .raven { display: block; width: min(100%, 560px); aspect-ratio: 1000 / 946; margin: 4px auto -10px; background: var(--ink); mask: url(/looks/raven.webp) 50% / contain no-repeat; }
+  h1 { margin: 0; text-wrap: balance; font: 400 clamp(72px, 23.4vw, 190px)/.8 var(--f-goth); color: var(--red); } .asof { margin: 30px 0 0; display: grid; } .asof b { font: 400 23px/1.25 var(--f-text); } .asof span { font: italic 400 18px/1.4 var(--f-text); color: var(--faint); }
+
+  .final { max-width: 720px; margin: 52px auto 0; padding: 0 22px; } .final h2 { color: var(--blue); }
+  .duel { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; } .duel > div[data-side="r"] { text-align: right; } .duel strong { display: block; font: 400 60px/1 var(--f-display); } .duel > div > span:not(.name) { font-style: italic; color: var(--faint); }
+  .odds { margin-top: 8px; height: 9px; border: 1.5px solid var(--ink); } .odds i { display: block; height: 100%; background: var(--red); border-right: 1.5px solid var(--ink); }
+  .plate-fig { max-width: 520px; margin: 58px auto 0; padding: 0 22px; text-align: center; } .plate { display: block; width: 100%; height: auto; outline: 1.5px solid var(--ink); outline-offset: 6px; } .plate-fig figcaption { margin-top: 18px; font: italic 400 19px/1.3 var(--f-text); }
+
+  .roll { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1.5px solid var(--ink); }
+  .roll li:not(.wall) { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; column-gap: 12px; align-items: start; padding: 12px 0 13px; border-bottom: 1px solid var(--line); }
+  .n { font: 400 33px/1 "IM Fell English SC", serif; text-align: center; color: var(--red); } .roll li:nth-child(even) .n, .line li:nth-child(even) .n { color: var(--blue); }
+  .roll .n { grid-row: 1 / span 4; padding-top: 14px; }
+  em { display: block; font: italic 400 19px/1.15 var(--f-text); color: var(--red); }
+  .rec { margin: 0; padding-top: 2px; text-align: right; font: 400 17px/1.2 var(--f-text); letter-spacing: 0; color: var(--faint); } .rec b { display: block; font: 400 31px/1 var(--f-display); letter-spacing: 0; color: var(--ink); }
+  .wk, .shame { grid-column: 2 / -1; text-wrap: balance; margin: 3px 0 0; font: 400 18px/1.3 var(--f-text); letter-spacing: 0; text-transform: none; color: var(--faint); } .wk b { font-weight: 400; color: var(--ink); } .shame b { font-weight: 400; color: var(--red); }
+  .roll .wall { margin: 0 -22px; padding: 22px 0 18px; background: none; border-bottom: 1px solid var(--line); text-align: center; overflow: hidden; } .wall img { display: block; width: 1000px; max-width: none; margin: 0 50%; transform: translateX(-50%); } .wall span { display: block; margin-top: 2px; font: 400 32px/1 var(--f-goth); letter-spacing: 0; text-indent: 0; text-transform: none; color: var(--ink); }
+
+  .draft-board { margin-top: 24px; max-width: none; border-block: 1.5px solid var(--ink); letter-spacing: 0; font-weight: 400; font-size: 20px; } .draft-board thead { background: none; } .draft-board thead th { font: italic 400 18px/1.2 var(--f-text); letter-spacing: 0; text-transform: none; } .draft-board tbody th { font: 400 27px/1.1 var(--f-display); text-transform: none; } .draft-board :is(.total, .slot) { font-size: 26px; font-weight: 400; } .draft-board .week-score { font-size: 19px !important; } .draft-board .slot span { font: 400 30px/1 var(--f-goth); } .lineup-title, .lineup-key { letter-spacing: 0; text-transform: none; font-weight: 400; } .lineup-slot, .max-lineup b { font-weight: 400; letter-spacing: 0; }
+
+  .maester { display: block; width: min(100%, 470px); aspect-ratio: 1100 / 1282; margin: 0 auto 26px; background: var(--ink); mask: url(/looks/merlin.webp) 50% / contain no-repeat; }
+  .line ol { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1.5px solid var(--ink); } .line li { display: grid; grid-template-columns: 62px minmax(0, 1fr); column-gap: 12px; padding: 15px 0 17px; border-bottom: 1px solid var(--line); } .line .n { padding-top: 14px; }
+  .entry { position: relative; } .pow { position: absolute; right: 0; top: 2px; margin: 0; text-align: right; font: italic 400 17px/1 var(--f-text); color: var(--faint); } .pow b { display: block; font: 400 42px/.9 var(--f-display); font-style: normal; color: var(--ink); }
+  .val { margin: 6px 0 0; font: 400 18px/1.3 var(--f-text); letter-spacing: 0; text-transform: none; color: var(--faint); } .assets { margin: 0; font: 400 19px/1.3 var(--f-text); }
+  .aside { grid-column: 2; margin: 9px 0 0; font: italic 400 18.5px/1.32 var(--f-text); color: var(--blue); } .aside i { font-style: normal; margin-right: 6px; font-size: 22px; line-height: .8; }
+
+  .lede { max-width: 32ch; margin: 20px auto 0; text-align: center; white-space: pre-line; font: 400 22px/1.32 var(--f-text); }
+  .tale { position: relative; margin: 52px 0 0; padding: 28px 0 0; border-top: 1.5px solid var(--ink); } .tale::before { content: ""; position: absolute; inset: 3px 0 auto; border-top: 1px solid var(--ink); }
+  .box { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 10px; padding: 0; border: 0; text-align: left; } .box > div { display: block; } .box > div.l { text-align: right; } .box strong { display: block; margin: 0; font: 400 clamp(44px, 13.6vw, 58px)/1 var(--f-display); } .box .l :is(b, strong) { color: var(--faint); } .box > span { display: block; padding-bottom: 12px; font: italic 400 19px/1 var(--f-text); letter-spacing: 0; text-transform: none; } .box .name { display: block; } .box .name b { font-size: clamp(17px, 5vw, 24px); }
+  .tale h3 { margin: 22px 0 14px; font: 400 clamp(33px, 8.7vw, 44px)/1.02 var(--f-display); letter-spacing: 0; text-align: left; text-transform: none; text-wrap: balance; color: var(--red); }
+  .body p { margin: 0; white-space: pre-line; font-size: 20.5px; line-height: 1.38; } .body p + p { margin-top: .75em; }
+  .cap { float: left; width: 112px; height: 109px; margin: 5px 12px 2px 0; background: var(--ink); mask-size: 100% 100%; }
+  .receipts { list-style: none; clear: both; max-width: none; margin: 20px 0 0; padding: 11px 0 0; border-top: 1px solid var(--line); font: 400 19px/1.3 var(--f-text); letter-spacing: 0; text-transform: none; } .receipts b { font-weight: 400; font-size: 22px; }
+  .note-lineup { max-width: none; clear: both; } .note-lineup summary { font: 400 21px/1.3 var(--f-display); letter-spacing: 0; text-transform: none; }
+  .wax { display: block; width: 118px; margin: 18px 0 0 auto; rotate: -8deg; } .tale:nth-of-type(even) .wax { rotate: 11deg; }
+  .labels { list-style: none; margin: 15px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; } .labels li { display: flex; align-items: center; gap: 12px; } .labels img { height: 54px; width: auto; max-width: 58px; object-fit: contain; } .labels b { display: block; font: 400 29px/1 var(--f-goth); color: var(--blue); } .labels small { font: italic 400 18px/1.2 var(--f-text); color: var(--faint); }
+
+  .bouts, .archive { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1.5px solid var(--ink); } .bouts > li { padding: 13px 0 15px; border-bottom: 1px solid var(--line); } .bouts p { margin: 0; display: flex; justify-content: space-between; gap: 12px; font: 400 25px/1.2 var(--f-display); } .bouts b { font-weight: 400; } .bouts .l { color: var(--faint); } .bouts .labels { margin-top: 8px; } .bouts .labels img { height: 42px; max-width: 46px; } .bouts .labels b { font-size: 26px; }
+  .archive a { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); } .archive b { padding-top: 2px; font: 400 27px/1 "IM Fell English SC", serif; text-align: center; color: var(--red); } .archive li:nth-child(even) b { color: var(--blue); } .archive a > span { font: 400 18.5px/1.32 var(--f-text); }
+  footer { max-width: 640px; margin: 84px auto 0; padding: 0 22px 46px; text-align: center; } footer img { width: 72px; margin: 0 auto; } footer p { margin: 12px 0 8px; font: 400 31px/1.05 var(--f-goth); } footer small { font: italic 400 16.5px/1.35 var(--f-text); color: var(--faint); }
+
+  @media (min-width: 880px) {
+    .vellum { margin: 96px auto; } .rod { height: 88px; margin: 0 -46px; } .rod:first-child { margin-top: -44px; } .foot-rod { margin-bottom: -44px; } header { padding-top: 8px; }
+    main > .line { max-width: 1060px; } .line li { grid-template-columns: 64px 540px minmax(0, 1fr); column-gap: 22px; } .aside { grid-column: 3; margin: 8px 0 0; padding-left: 22px; border-left: 1px solid var(--line); }
+    .roll .wall { margin: 0 -200px; } .wall img { width: 1160px; }
+    main > section:has(.bouts), main > nav { max-width: 1060px; } .bouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 44px; } .archive { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; }
+  }
+}
